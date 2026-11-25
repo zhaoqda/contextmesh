@@ -78,10 +78,19 @@ async def demo():
                                     decision="使用邮箱验证码", source="演示：企业试用反馈", replaces=original["id"])
                 print(f"Alice 更新试点条款：{update['id']}。")
             async with session(url, bob) as reviewer:
-                for audience, case in [("企业试点", "T-17"), ("公众注册", "T-18")]:
-                    result = await call(reviewer, "check_reference", id=original["id"], audience=audience)
-                    current = result["current"]
-                    print(f"Bob 核对 {case}（{audience}）：{result['status']} → {current['decision']}，{current['source']}。")
+                checklist = [
+                    {"item_id": "T-17", "audience": "企业试点", "reference_id": original["id"]},
+                    {"item_id": "T-18", "audience": "公众注册", "reference_id": original["id"]},
+                    {"item_id": "T-19", "audience": "公众注册"},
+                ]
+                report = await call(reviewer, "review_checklist", items=checklist)
+                counts = report["counts"]
+                print(f"Bob 检查交接清单：{counts['needs_review']} 条引用待复核，"
+                      f"{counts['current']} 条引用有效，{counts['unresolved']} 条依据待确认。")
+                for row in report["items"]:
+                    current = report["decisions"].get(row.get("current_id"))
+                    detail = f"{current['decision']}，{current['source']}" if current else "缺少决定 ID"
+                    print(f"{row['item_id']}（{row['audience']}）：{row['status']} → {detail}")
 
 
 if __name__ == "__main__":

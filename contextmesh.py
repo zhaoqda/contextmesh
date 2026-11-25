@@ -6,11 +6,12 @@ import json
 from pathlib import Path
 import secrets
 import sqlite3
-from typing import Any
+from typing import Annotated, Any, Optional
 from uuid import uuid4
 
 import uvicorn
 from mcp.server.fastmcp import Context, FastMCP
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
@@ -71,6 +72,30 @@ def record(row):
     return data
 
 
+class ChecklistItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    item_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+    audience: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)]] = None
+    reference_id: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)]] = None
+
+
+def resolve_reference(db, project, reference_id, audience):
+    cited = db.execute("SELECT topic,audiences FROM decisions WHERE id=? AND project=?",
+                       (reference_id, project)).fetchone()
+    if not cited:
+        return {"status": "unknown_reference"}
+    if audience not in json.loads(cited["audiences"]):
+        return {"status": "scope_mismatch", "id": reference_id, "audience": audience}
+    head = db.execute("""SELECT d.* FROM active a JOIN decisions d ON a.id=d.id
+                         WHERE a.project=? AND a.topic=? AND a.audience=?""",
+                      (project, cited["topic"], audience)).fetchone()
+    status = "no_current_rule"
+    if head:
+        status = "current" if head["id"] == reference_id else "needs_review"
+    return {"status": status, "cited_id": reference_id, "audience": audience,
+            "current": record(head) if head else None}
+
+
 def build_app(path, host="127.0.0.1"):
     initialize(path)
     server = FastMCP("ContextMesh", host=host, stateless_http=True, json_response=True,
@@ -125,16 +150,37 @@ def build_app(path, host="127.0.0.1"):
         audience = clean(audience, 160)
         with closing(connect(path)) as db:
             db.execute("BEGIN")
-            cited = db.execute("SELECT * FROM decisions WHERE id=? AND project=?", (id, project)).fetchone()
-            if not cited:
-                return {"status": "unknown_reference"}
-            if audience not in json.loads(cited["audiences"]):
-                return {"status": "scope_mismatch", "id": id, "audience": audience}
-            head = db.execute("""SELECT d.* FROM active a JOIN decisions d ON a.id=d.id
-                               WHERE a.project=? AND a.topic=? AND a.audience=?""",
-                              (project, cited["topic"], audience)).fetchone()
-            return {"status": ("current" if head["id"] == id else "needs_review") if head else "no_current_rule",
-                    "cited_id": id, "audience": audience, "current": record(head) if head else None}
+            return resolve_reference(db, project, id, audience)
+
+    @server.tool()
+    def review_checklist(items: Annotated[list[ChecklistItem], Field(min_length=1, max_length=100)],
+                         ctx: Context) -> dict[str, Any]:
+        """Check up to 100 checklist citations in one snapshot. Supply item IDs, audiences and decision IDs.
+        Returns ordered findings and current decisions keyed by ID. Missing evidence is flagged per item.
+        """
+        project, _ = ctx.request_context.request.state.member
+        counts = {"needs_review": 0, "current": 0, "unresolved": 0}
+        findings = []
+        decisions = {}
+        with closing(connect(path)) as db:
+            db.execute("BEGIN")
+            for item in items:
+                finding = item.model_dump()
+                missing = [field for field in ("audience", "reference_id") if not finding[field]]
+                if missing:
+                    status = "missing_evidence"
+                    finding["missing"] = missing
+                else:
+                    result = resolve_reference(db, project, item.reference_id, item.audience)
+                    status = result["status"]
+                    current = result.get("current")
+                    if current:
+                        finding["current_id"] = current["id"]
+                        decisions[current["id"]] = current
+                finding["status"] = status
+                findings.append(finding)
+                counts[status if status in ("needs_review", "current") else "unresolved"] += 1
+        return {"counts": counts, "items": findings, "decisions": decisions}
 
     @server.tool()
     def recent_context(ctx: Context, offset: int = 0) -> list[dict[str, Any]]:
