@@ -18,7 +18,7 @@
 
 ~~~sh
 python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install .
 .venv/bin/python examples/demo.py
 ~~~
 
@@ -29,9 +29,9 @@ python -m venv .venv
 在同一目录运行以下命令。首次授权时创建项目。每条 grant 输出一枚成员专属 token，在客户端的凭据配置中使用。对同名成员再次 grant 会轮换 token；revoke 会使该身份的凭据失效。
 
 ~~~sh
-.venv/bin/python contextmesh.py grant login alice
-.venv/bin/python contextmesh.py grant login bob
-.venv/bin/python contextmesh.py serve
+.venv/bin/contextmesh grant login alice
+.venv/bin/contextmesh grant login bob
+.venv/bin/contextmesh serve
 ~~~
 
 默认地址为 http://127.0.0.1:8787/mcp ，数据保存在当前目录的 contextmesh.sqlite3。可以在子命令前用 --db 指定持久文件路径。所有进程使用同一个数据库文件。另一台电脑可通过 SSH 端口转发访问同一服务（在成员电脑执行，替换 team-host 为实际 SSH 主机）：
@@ -55,14 +55,42 @@ ssh -N -L 8787:127.0.0.1:8787 team-host
 
 | 工具 | 行为 |
 |---|---|
-| publish_context | 发布确认的主题、结论、来源和明确的人群；替代时携带旧 ID，只更新指定人群。与现行版本不符时拒绝覆盖。 |
-| search_context | 按子串和可选的人群过滤当前决定。每项的 active_audience 表示当前生效人群；audiences 记录发布时范围。 |
+| publish_context | 发布确认的主题、结论、来源和明确的人群；替代时携带各目标人群的现行 ID 数组，只更新指定人群。与现行版本不符时拒绝覆盖。 |
+| search_context | 按子串和可选的人群过滤当前决定。每页最多 50 个决定。active_audiences 列出该决定仍生效的全部人群，audiences 记录发布时范围。 |
 | check_reference | 按旧 ID 和人群判定当前、待复核、人群不符、无当前规则或未知引用。 |
 | review_checklist | 一次核对 1–100 条引用，按输入顺序返回每项结果、三类计数，以及按 ID 去重的现行决定和来源。 |
 | recent_context | 分页读取项目历史、发布人、替代关系、撤回标记及当前有效人群。 |
 | withdraw_context | 撤回自己的一条决定。旧版不会自动复活。 |
 
 每枚 token 只绑定一位成员及一个项目，数据库只保存 token 摘要。人群标签是业务规则的适用范围；项目成员均能读取项目内的共享记录。首版采用发布即生效、精确人群标签和文本检索。跨项目搜索、后台订阅通知、语义搜索与自主任务分派属于后续设计。
+
+### 分叉后如何统一
+
+假设 D1 规定公众和试点都用短信，后来 D2 单独把试点改为邮箱。统一时用一次 `publish_context` 同时提交两个旧 ID。示例中的 D1 和 D2 应替换为服务返回的实际 ID。
+
+```json
+{"topic":"登录验证","audiences":["公众","试点"],"decision":"统一用邮箱","source":"周三评审","replaces":["D1","D2"]}
+```
+
+首次发布可省略 `replaces`，单版本更新仍接受字符串。服务在同一写事务中核对目标人群所有非空现行 ID，允许同时加入尚无规则的人群。少报或多报旧版本都会整笔拒绝。返回记录的 `replaces` 统一为数组，历史记录也采用这一形状。相同作者、内容、人群及父版本的重试，在该决定仍覆盖全部目标时返回已有 ID。
+
+冲突调用返回 `isError: true`，程序可直接读取 `structuredContent.error`。例如提交后有人把试点改成 D3，客户端会收到如下数据：
+
+```json
+{"code":"version_conflict","topic":"登录验证","current_heads":[
+  {"audience":"公众","current_id":"D1","author":"Alice"},
+  {"audience":"试点","current_id":"D3","author":"Bob"}
+],"unexpected_ids":["D3"],"unused_replaces":["D2"]}
+```
+
+`current_heads` 列出此次请求的全部目标人群。暂无规则时 ID 和作者均为 null。对照变化后再提交。校验粒度为旧版本 ID 集合；如需核实每个人群与 ID 的对应关系，可根据返回的现行范围重新确认。
+
+### 检索、分页和升级
+
+- `search_context` 的 `offset` 以决定为单位。即使按人群过滤，每个命中仍包含完整的 `active_audiences`。分页按创建时间降序、ID 升序排列。在两次请求间发生新发布或撤回时，偏移量可能变化。
+- 搜索在主题、结论、来源和当前适用人群中执行字面子串匹配。三个及以上字符用 FTS5 trigram 筛选候选，再核对原文。例如“验证码”走索引，“短信”走 `instr`，空查询直接列出现行决定。排序仍按时间。索引为每条决定发布时覆盖的每个人群保存一份可搜索文本，增加磁盘和写入开销。
+- 0.5.0 首次打开旧库时，在事务中迁移单父版本历史并回填索引。升级时先停止旧服务，用 SQLite 备份工具保存数据库，再运行新版。写入 WAL 后应把库放在服务端本机磁盘；团队成员通过 MCP 访问。WAL 允许读快照与写事务并行，写事务仍然串行。
+- 新库所在的 SQLite 缺少 FTS5 或 trigram 时，服务回退到字面扫描。已有 trigram 索引的数据库应使用支持该索引的 SQLite 打开。旧客户端升级时，把逐行读取 `active_audience` 改为遍历 `active_audiences`，并按数组读取 `replaces`。
 
 ### 从自己的客户端核对清单
 
@@ -84,6 +112,6 @@ ssh -N -L 8787:127.0.0.1:8787 team-host
 .venv/bin/python -m unittest discover -s tests -v
 ~~~
 
-测试覆盖跨身份读写、项目隔离、并发替代冲突、重启恢复、引用失效、撤回及成员撤权。
+GitHub Actions 在 Python 3.10–3.13 上安装项目、检查 CLI、运行 Ruff 和 unittest。本地运行 Ruff 可先安装 `pip install ".[dev]"`。测试涵盖分叉合并、冲突响应、旧库迁移、分页边界、中文检索、WAL 快照、重启恢复及项目权限。
 
 [图解产品提案](docs/proposal.html) · [Skill 源码](skills/contextmesh-decisions/SKILL.md) · [Apache-2.0 许可证](LICENSE)

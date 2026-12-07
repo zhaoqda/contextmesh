@@ -1,12 +1,12 @@
 """Run a disposable two-member ContextMesh demo using the official MCP client."""
 import asyncio
-from contextlib import asynccontextmanager, contextmanager
-from pathlib import Path
 import socket
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import asynccontextmanager, contextmanager
+from pathlib import Path
 
 import httpx
 from mcp import ClientSession

@@ -1,16 +1,17 @@
 """ContextMesh: a project-scoped, persistent MCP decision pool."""
 import argparse
-from contextlib import closing
 import hashlib
 import json
-from pathlib import Path
 import secrets
 import sqlite3
+from contextlib import closing
+from pathlib import Path
 from typing import Annotated, Any, Optional
 from uuid import uuid4
 
 import uvicorn
 from mcp.server.fastmcp import Context, FastMCP
+from mcp.types import CallToolResult, TextContent
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
@@ -24,8 +25,10 @@ def connect(path):
 
 
 def initialize(path):
-    with closing(connect(path)) as db:
+    with closing(connect(path)) as db, db:
+        db.execute("PRAGMA journal_mode=WAL")
         db.executescript("""
+        BEGIN IMMEDIATE;
         CREATE TABLE IF NOT EXISTS members (
           project TEXT NOT NULL, name TEXT NOT NULL, digest TEXT NOT NULL UNIQUE,
           PRIMARY KEY(project, name)
@@ -43,6 +46,43 @@ def initialize(path):
           id TEXT NOT NULL REFERENCES decisions(id), PRIMARY KEY(project,topic,audience)
         );
         """)
+        db.execute("CREATE INDEX IF NOT EXISTS active_id ON active(id,audience)")
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='revision_parents'").fetchone():
+            db.execute("""CREATE TABLE revision_parents (
+                child TEXT NOT NULL REFERENCES decisions(id),
+                parent TEXT NOT NULL REFERENCES decisions(id),
+                PRIMARY KEY(child,parent))""")
+            db.execute("""INSERT INTO revision_parents SELECT id,replaces FROM decisions
+                          WHERE replaces IS NOT NULL""")
+        return initialize_search(db)
+
+
+def initialize_search(db):
+    # The source text and original scopes are immutable. Joining live bindings at
+    # query time also excludes withdrawn decisions and partially replaced scopes.
+    installed = db.execute("SELECT 1 FROM sqlite_master WHERE name='scope_search'").fetchone()
+    try:
+        db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS scope_search USING fts5(
+            decision_id UNINDEXED, audience UNINDEXED, body, tokenize='trigram')""")
+        if installed:
+            db.execute("SELECT rowid FROM scope_search LIMIT 0")
+            return True
+    except sqlite3.OperationalError as exc:
+        if not any(message in str(exc) for message in ("no such module: fts5", "no such tokenizer: trigram")):
+            raise
+        if installed:
+            raise RuntimeError("This database uses FTS5 trigram. Open it with a compatible SQLite build.") from exc
+        return False
+
+    db.execute("""INSERT INTO scope_search(decision_id,audience,body)
+        SELECT d.id,j.value,d.topic||' '||d.decision||' '||d.source||' '||j.value
+        FROM decisions d,json_each(d.audiences) j""")
+    db.execute("""CREATE TRIGGER index_publication AFTER INSERT ON decisions BEGIN
+        INSERT INTO scope_search(decision_id,audience,body)
+        SELECT NEW.id,value,NEW.topic||' '||NEW.decision||' '||NEW.source||' '||value
+        FROM json_each(NEW.audiences);
+        END""")
+    return True
 
 
 def grant(path, project, name):
@@ -65,11 +105,25 @@ def clean(value, limit=4000):
     return value
 
 
-def record(row):
+def record(db, row):
     data = dict(row)
     data["audiences"] = json.loads(data["audiences"])
     data["withdrawn"] = bool(data["withdrawn"])
+    data["replaces"] = [r[0] for r in db.execute(
+        "SELECT parent FROM revision_parents WHERE child=? ORDER BY parent", (data["id"],))]
     return data
+
+
+def active_record(db, row):
+    data = record(db, row)
+    data["active_audiences"] = [r[0] for r in db.execute(
+        "SELECT audience FROM active WHERE id=? ORDER BY audience", (row["id"],))]
+    return data
+
+
+def publication_result(data, *, conflict=False):
+    return CallToolResult(isError=conflict, structuredContent=data,
+                          content=[TextContent(type="text", text=json.dumps(data, ensure_ascii=False))])
 
 
 class ChecklistItem(BaseModel):
@@ -93,55 +147,87 @@ def resolve_reference(db, project, reference_id, audience):
     if head:
         status = "current" if head["id"] == reference_id else "needs_review"
     return {"status": status, "cited_id": reference_id, "audience": audience,
-            "current": record(head) if head else None}
+            "current": record(db, head) if head else None}
 
 
 def build_app(path, host="127.0.0.1"):
-    initialize(path)
+    has_trigram = initialize(path)
     server = FastMCP("ContextMesh", host=host, stateless_http=True, json_response=True,
                      instructions="Search current decisions before project work. Publish only confirmed shared facts.")
 
     @server.tool()
     def publish_context(topic: str, audiences: list[str], decision: str, source: str,
-                        ctx: Context, replaces: str = "") -> dict[str, Any]:
-        """Publish one confirmed decision for named audiences. To revise, give their current decision ID as replaces."""
+                        ctx: Context, replaces: list[str] | str = "") -> Annotated[CallToolResult, dict[str, Any]]:
+        """Publish for named scopes. Supply every distinct current parent ID, including both sides of a merge."""
         project, author = ctx.request_context.request.state.member
         topic, decision, source = clean(topic, 200), clean(decision), clean(source)
         if not 1 <= len(audiences) <= 100:
             raise ValueError("Provide 1–100 explicit audiences.")
         groups = sorted({clean(x, 160) for x in audiences})
+        if isinstance(replaces, str):
+            replaces = [replaces] if replaces else []
+        if len(replaces) > 100:
+            raise ValueError("Provide at most 100 parent IDs.")
+        parents = sorted({clean(key, 160) for key in replaces})
         with closing(connect(path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            # Recognize a retry if this exact publication is still live in all requested scopes.
-            current = {r["audience"]: r["id"] for r in db.execute(
-                "SELECT audience,id FROM active WHERE project=? AND topic=?", (project, topic))}
-            heads = {current.get(g) for g in groups}
-            if len(heads) == 1 and None not in heads:
+            placeholders = ",".join("?" for _ in groups)
+            current = {r["audience"]: r for r in db.execute(
+                f"""SELECT a.audience,d.id,d.author FROM active a JOIN decisions d ON d.id=a.id
+                WHERE a.project=? AND a.topic=? AND a.audience IN ({placeholders})""",
+                (project, topic, *groups))}
+            heads = {r["id"] for r in current.values()}
+            if len(heads) == 1 and len(current) == len(groups):
                 row = db.execute("SELECT * FROM decisions WHERE id=?", (next(iter(heads)),)).fetchone()
-                existing = record(row)
+                existing = record(db, row)
                 if (existing["author"], existing["audiences"], existing["decision"],
-                    existing["source"], existing["replaces"]) == (author, groups, decision, source, replaces or None):
-                    return existing
-            if heads != {replaces or None}:
-                raise ValueError("Version conflict: search_context first; revise scopes sharing the same current ID.")
+                    existing["source"], existing["replaces"]) == (author, groups, decision, source, parents):
+                    return publication_result(existing)
+            if heads != set(parents):
+                scopes = []
+                for group in groups:
+                    head = current.get(group)
+                    scopes.append({"audience": group, "current_id": head["id"] if head else None,
+                                   "author": head["author"] if head else None})
+                error = {"code": "version_conflict", "topic": topic, "current_heads": scopes,
+                         "unexpected_ids": sorted(heads.difference(parents)),
+                         "unused_replaces": sorted(set(parents) - heads)}
+                return publication_result({"error": error}, conflict=True)
             key = str(uuid4())
-            db.execute("""INSERT INTO decisions(id,project,author,topic,audiences,decision,source,replaces)
-                         VALUES(?,?,?,?,?,?,?,?)""", (key, project, author, topic, json.dumps(groups), decision, source, replaces or None))
+            db.execute("""INSERT INTO decisions(id,project,author,topic,audiences,decision,source)
+                         VALUES(?,?,?,?,?,?,?)""", (key, project, author, topic, json.dumps(groups), decision, source))
+            db.executemany("INSERT INTO revision_parents VALUES(?,?)", [(key, parent) for parent in parents])
             db.executemany("INSERT OR REPLACE INTO active VALUES(?,?,?,?)",
                            [(project, topic, group, key) for group in groups])
-            return record(db.execute("SELECT * FROM decisions WHERE id=?", (key,)).fetchone())
+            row = db.execute("SELECT * FROM decisions WHERE id=?", (key,)).fetchone()
+            return publication_result(record(db, row))
 
     @server.tool()
     def search_context(ctx: Context, query: str = "", audience: str = "", offset: int = 0) -> list[dict[str, Any]]:
-        """Find current decisions by text and optional exact audience. Returns 50 current scope bindings per page."""
+        """Return 50 matching current decisions per page, each with all currently active audiences."""
         project, _ = ctx.request_context.request.state.member
+        query, audience = query.strip(), audience.strip()
+        filters = ["a.project=?"]
+        params = [project]
+        joins = ""
+        if audience:
+            filters.append("a.audience=?")
+            params.append(audience)
+        if query:
+            joins = "JOIN decisions t ON t.id=a.id"
+            if has_trigram and len(query) >= 3 and "\x00" not in query:
+                joins += " JOIN scope_search f ON f.decision_id=a.id AND f.audience=a.audience"
+                filters.append("f.body MATCH ?")
+                params.append('"' + query.replace('"', '""') + '"')
+            # Preserve the literal substring contract, including ASCII case folding.
+            filters.append("instr(lower(t.topic||' '||t.decision||' '||t.source||' '||a.audience),lower(?))>0")
+            params.append(query)
         with closing(connect(path)) as db:
-            rows = db.execute("""SELECT d.*,a.audience AS active_audience FROM active a
-                JOIN decisions d ON d.id=a.id WHERE a.project=? AND (?='' OR a.audience=?)
-                AND instr(lower(d.topic||' '||d.decision||' '||d.source||' '||a.audience),lower(?))>0
-                ORDER BY d.created DESC,d.id,a.audience LIMIT 50 OFFSET ?""",
-                (project, audience.strip(), audience.strip(), query.strip(), max(0, offset)))
-            return [record(row) for row in rows]
+            db.execute("BEGIN")
+            rows = db.execute(f"""SELECT d.* FROM decisions d WHERE d.id IN
+                (SELECT a.id FROM active a {joins} WHERE {" AND ".join(filters)})
+                ORDER BY d.created DESC,d.id LIMIT 50 OFFSET ?""", (*params, max(0, offset)))
+            return [active_record(db, row) for row in rows]
 
     @server.tool()
     def check_reference(id: str, audience: str, ctx: Context) -> dict[str, Any]:
@@ -188,14 +274,9 @@ def build_app(path, host="127.0.0.1"):
         project, _ = ctx.request_context.request.state.member
         with closing(connect(path)) as db:
             db.execute("BEGIN")
-            result = []
-            for row in db.execute("SELECT * FROM decisions WHERE project=? ORDER BY rowid DESC LIMIT 50 OFFSET ?",
-                                  (project, max(0, offset))):
-                data = record(row)
-                data["active_audiences"] = [r[0] for r in db.execute(
-                    "SELECT audience FROM active WHERE id=? ORDER BY audience", (data["id"],))]
-                result.append(data)
-            return result
+            rows = db.execute("SELECT * FROM decisions WHERE project=? ORDER BY rowid DESC LIMIT 50 OFFSET ?",
+                              (project, max(0, offset)))
+            return [active_record(db, row) for row in rows]
 
     @server.tool()
     def withdraw_context(id: str, ctx: Context) -> dict[str, Any]:

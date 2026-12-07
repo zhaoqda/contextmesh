@@ -5,7 +5,7 @@ display_name_en: Decision Impact Check
 description: 需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
 description_zh: 对照项目决定检查现有验收清单，找出具体过时条目、保留项和待澄清项。
 description_en: Review existing acceptance criteria against scoped project decisions and cite the exact change needed.
-version: "0.4.0"
+version: "0.5.0"
 author: ContextMesh contributors
 ---
 
@@ -16,8 +16,8 @@ author: ContextMesh contributors
 ## 已连接 ContextMesh 共享服务时
 
 连接器提供 search_context 时，优先使用项目服务。个人 token 决定项目身份，不索取或展示 token。
-- 在用户确认共享前，先用 search_context 检查主题和人群的现行条款。确认摘要、来源、共享项目和受影响人群后调用 publish_context。已有规则用当前 ID 作为 replaces；只提交本次变更覆盖的人群。版本冲突时重查并展示差异，不自动覆盖。
-- 搜索用简短主题关键词，未命中时用空查询列出现行口径，按需翻页。输出中引用 id、source 和 active_audience。以 active_audience 为当前适用人群，audiences 是发布时的范围。
+- 在用户确认共享前，先用 search_context 检查主题和人群的现行条款。确认摘要、来源、共享项目和受影响人群后调用 publish_context。更新时将本次目标人群的所有现行决定 ID 去重组成 replaces 数组。合并分叉时同时提交各分支 ID。收到 version_conflict 时，根据 structuredContent.error.current_heads 列出目标人群、当前版本和作者，重查并确认后再提交。
+- 搜索用简短主题关键词，未命中时用空查询列出现行口径，按需翻页。输出中引用 id、source 和 active_audiences。每页最多 50 个决定，以 active_audiences 数组为当前适用人群，audiences 是发布时的范围。
 - 检查整份清单时，提取每项 item_id（原编号或文件行号）、audience 和 reference_id。调用 review_checklist，每批最多 100 项。仅传这三个字段，缺少人群或 ID 时留空，不推测。按返回的 items 对应原文，用 current_id 在 decisions 查找当前决定及来源；多批时把 counts 相加，各批的快照时间可能不同。
 - 优先列出 needs_review 的原文、现行决定和出处，结合上下文区分“只需更新引用”和“验收动作也要改”。current 表示该人群的引用仍有效。对其余项明确说明缺字段、未知引用、人群不符或暂无规则。只查单条引用时可用 check_reference。旧服务没有批量工具时，用单条工具逐项核对有效输入。未经用户要求不修改清单。
 - recent_context 用于交接和追溯；历史记录不能直接作为当前规则。撤回本人决定时核对 ID 和用户意图后调用 withdraw_context。
