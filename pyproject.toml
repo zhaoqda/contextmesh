@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contextmesh"
-version = "0.6.0"
+version = "0.7.0"
 description = "A project-scoped MCP decision pool for teams"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +13,7 @@ dependencies = ["mcp>=1.29.0,<2", "uvicorn>=0.31.1,<1"]
 
 [project.optional-dependencies]
 dev = ["ruff>=0.9,<1"]
+semantic = ["numpy>=1.24", "onnxruntime>=1.18,<2", "tokenizers>=0.19,<1"]
 
 [project.scripts]
 contextmesh = "contextmesh:main"
@@ -22,7 +23,7 @@ py-modules = ["contextmesh"]
 packages = ["contextmesh_review"]
 
 [tool.setuptools.package-data]
-contextmesh_review = ["report.html", "sample.md"]
+contextmesh_review = ["report.html", "sample.md", "discussion.txt"]
 
 [tool.ruff]
 target-version = "py310"

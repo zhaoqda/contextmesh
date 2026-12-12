@@ -14,7 +14,7 @@ from contextmesh_review.review import parse_checklist, review
 
 class TestReview(unittest.TestCase):
     def setUp(self):
-        self.rule = {"audience": "企业", "decision": "改用邮箱验证", "phrase": "邮箱验证",
+        self.rule = {"id": "d2", "source": "评审", "topic": "登录", "audience": "企业", "decision": "改用邮箱验证", "phrase": "邮箱验证",
                      "previous": [{"decision": "使用短信验证", "phrase": "短信验证", "withdrawn": False}]}
 
     def check(self, text, **changes):
@@ -54,7 +54,7 @@ class TestReview(unittest.TestCase):
             output = subprocess.check_output([sys.executable, "-m", "contextmesh", "demo", "--json",
                                               "--html", str(report)], text=True)
             data = json.loads(output)
-            self.assertEqual(data["counts"], {"review": 1, "unknown": 1, "aligned": 2})
+            self.assertEqual(data["counts"], {"review": 1, "unknown": 2, "aligned": 2})
             self.assertEqual(data["items"][0]["canonical"], "企业试点")
             self.assertEqual(data["items"][3]["status"], "aligned")
             self.assertNotIn("__REPORT_DATA__", report.read_text(encoding="utf-8"))

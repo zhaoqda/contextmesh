@@ -3,6 +3,8 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 
+from .retrieval import rank
+
 COLUMNS = ("用例", "适用对象", "验收动作")
 LABELS = {"review": "需复核", "aligned": "短语一致", "unknown": "待确认"}
 UNSPECIFIED = {"", "未标明", "未指定", "待定", "未知", "-", "—", "?"}
@@ -86,7 +88,7 @@ def inspect_rule(action, rule):
     return evidence, "review", "原文沿用了被替代的表述。", action.replace(prior, current)
 
 
-def review(rows, snapshot, filename):
+def review(rows, snapshot, filename, model=None):
     findings = []
     for row in rows:
         group = snapshot["audiences"].get(row["audience"])
@@ -99,6 +101,14 @@ def review(rows, snapshot, filename):
             reason = "该人群在所选范围内没有生效决定，请确认名称或补充依据。"
         elif not matches:
             reason = "没有匹配的关键短语，请人工核对相关决定。"
+            for hit in rank(row["action"], rules, model, limit=3):
+                rule = hit.pop("record")
+                evidence = {"current": {k: v for k, v in rule.items() if k != "previous"},
+                            "previous": [], "phrase": "", "retrieval": hit}
+                matches.append((evidence, "unknown", "", ""))
+            if matches:
+                reason = "找到了可能相关的决定。请核对含义和适用条件，暂不建议替换。"
+
         elif len(matches) > 1:
             reason = "原文命中多个主题，请确认适用的决定。"
         else:
@@ -106,6 +116,7 @@ def review(rows, snapshot, filename):
         findings.append({**row, "canonical": group, "status": status, "reason": reason,
                          "suggestion": suggestion, "evidence": [hit[0] for hit in matches]})
     counts = Counter(item["status"] for item in findings)
-    return {"file": filename, "project": snapshot["project"], "member": snapshot["member"],
+    return {"retrieval": "BGE + 关键词" if model else "关键词",
+            "file": filename, "project": snapshot["project"], "member": snapshot["member"],
             "created": datetime.now(timezone.utc).isoformat(), "cursor": snapshot.get("cursor"), "items": findings,
             "counts": {key: counts[key] for key in LABELS}}

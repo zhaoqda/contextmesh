@@ -2,10 +2,10 @@
 name: contextmesh-decisions
 display_name: 需求变更影响检查
 display_name_en: Decision Impact Check
-description: 需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
+description: 识别明确敲定的团队决定，按自然语言提问检索现行依据。需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
 description_zh: 对照项目决定检查现有验收清单，找出具体过时条目、保留项和待澄清项。
 description_en: Review existing acceptance criteria against scoped project decisions and cite the exact change needed.
-version: "0.6.0"
+version: "0.7.0"
 author: ContextMesh contributors
 ---
 
@@ -16,6 +16,8 @@ author: ContextMesh contributors
 ## 已连接 ContextMesh 共享服务时
 
 连接器提供 search_context 时，优先使用项目服务。个人 token 决定项目身份，不索取或展示 token。
+- 当用户明确敲定团队规则时，在当前会话提取主题、人群、结论、原话来源和例外。用户已同意将摘录发往项目服务时，可调用 extract_context 预览最小必要片段。私人对话留在本地。只展示最新 draft，遇到 recheck、撤销、多人尚未达成一致或原话缺少条件时先澄清。用户确认共享后才能调用 publish_context。
+- 查询同事已定下的规则或接手不熟悉的任务时，可用 recall_context 提交不含私密内容的简短问题及已知人群。核对 hits 中各 record 的 active_audiences、source 和 decision。相似度只用于选取候选。范围不明时先澄清，不能仅凭相似度修改清单。
 - 审交接清单或起草验收用例时，即使用户没有提醒“需求有变”，也从材料提取明确的人群，用 handoff_context 查询。只提交人群名称和可选的准确主题，正文留在本地。响应的 audiences 将别名映射到规范名称，rules 列出当前决定和该人群最近的 previous 版本。人群不明时保留为待澄清。不要自行猜测同义人群或把历史版本当成现行依据。
 - 已知本项目上次的 cursor 时，用 context_changes(after=cursor) 获取增量，按 has_more 翻页。读取变更后再核对受影响人群的现行决定。只在用户允许的项目记忆里保存游标。服务未提供这些工具时，按下方 search_context 步骤查找。
 - role 为 reader 时仅查询。发布前，如存在能代表正向要求的明确短语，将原文中 2–120 字的短语作为 phrase 一起展示给发布者确认；复杂例外可省略。引用团队依据时附上决定 ID、发布人和来源。

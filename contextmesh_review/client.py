@@ -60,13 +60,21 @@ async def call(client, tool, **params):
     return payload["result"] if set(payload) == {"result"} else payload
 
 
-async def collect(url, token, rows, topic=""):
+def validate_endpoint(url):
     address = urlsplit(url)
     local = address.hostname in {"127.0.0.1", "localhost", "::1"}
     if not address.hostname or not (address.scheme == "https" or (address.scheme == "http" and local)):
         raise ValueError("远程连接需要 HTTPS，本机可使用 HTTP。")
+
+
+def validate_connection(url, token):
+    validate_endpoint(url)
     if not token:
         raise ValueError("请在环境变量 CONTEXTMESH_TOKEN 中设置成员凭据。")
+
+
+async def collect(url, token, rows, topic=""):
+    validate_connection(url, token)
     groups = sorted({row["audience"] for row in rows} - UNSPECIFIED)
     if not groups:
         return {"project": "未查询", "member": "", "audiences": {}, "rules": []}
@@ -82,8 +90,34 @@ async def collect(url, token, rows, topic=""):
     return reply.structuredContent
 
 
+async def recall_decisions(args):
+    token = os.getenv("CONTEXTMESH_TOKEN")
+    validate_connection(args.url, token)
+    try:
+        async with session(args.url, token) as client:
+            reply = await client.call_tool("recall_context", {"query": args.query, "audience": args.audience,
+                                                              "limit": args.limit})
+    except Exception as exc:
+        raise RuntimeError("连接失败，请检查 MCP 地址、凭据和服务状态。") from exc
+    if reply.isError:
+        raise ValueError(reply.content[0].text)
+    result = reply.structuredContent
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    print(result["project"], result["mode"], len(result["hits"]), "条相关决定")
+    for hit in result["hits"]:
+        item = hit["record"]
+        print(item["topic"], "·", "、".join(item["active_audiences"]), "·", item["decision"])
+        if hit["similarity"] is not None:
+            print("  语义相似度", hit["similarity"])
+        print(" ", item["author"], item["source"], item["id"])
+
+
 async def demo_snapshot(rows):
     from contextmesh import grant, initialize, set_alias
+
+    from .capture import extract_conversation, publication
 
     with tempfile.TemporaryDirectory() as folder:
         db = Path(folder) / "demo.sqlite3"
@@ -92,11 +126,13 @@ async def demo_snapshot(rows):
         bob = grant(db, "Atlas", "Bob", "reader")
         with running(db) as url:
             async with session(url, alice) as publisher:
-                first = await call(publisher, "publish_context", topic="登录验证", audiences=["企业试点", "公众注册"],
-                                   decision="使用短信验证码", source="登录方案初版评审", phrase="短信验证码")
-                await call(publisher, "publish_context", topic="登录验证", audiences=["企业试点"],
-                           decision="使用邮箱验证码", source="企业试点反馈评审", phrase="邮箱验证码",
-                           replaces=[first["id"]])
+                await call(publisher, "publish_context", topic="登录验证", audiences=["企业试点", "公众注册"],
+                           decision="使用短信验证码", source="登录方案初版评审", phrase="短信验证码")
+                # Only the disposable demo simulates confirmation of the fixture.
+                transcript = files("contextmesh_review").joinpath("discussion.txt").read_text(encoding="utf-8")
+                draft = extract_conversation(transcript, source="企业试点反馈评审")["drafts"][0]
+                snapshot = await call(publisher, "handoff_context", audiences=draft["audiences"], topic=draft["topic"])
+                await call(publisher, "publish_context", **publication(draft, snapshot))
             set_alias(db, "Atlas", "首批企业客户", "企业试点")
             return await collect(url, bob, rows)
 
@@ -108,6 +144,8 @@ def render(report):
 
 
 async def run_review(args):
+    from .retrieval import encoder
+    model = encoder()
     if args.command == "demo":
         source = files("contextmesh_review").joinpath("sample.md")
     else:
@@ -117,7 +155,7 @@ async def run_review(args):
         snapshot = await demo_snapshot(rows)
     else:
         snapshot = await collect(args.url, os.getenv("CONTEXTMESH_TOKEN"), rows, args.topic)
-    report = review(rows, snapshot, source.name)
+    report = review(rows, snapshot, source.name, model=model)
     if args.html:
         if args.html.suffix.lower() != ".html":
             raise ValueError("请使用 .html 报告路径。")
@@ -126,6 +164,7 @@ async def run_review(args):
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
+    print("检索模式", report["retrieval"])
     print(report["file"], " · ".join(f"{LABELS[key]} {n}" for key, n in report["counts"].items()))
     for item in report["items"]:
         print(f"L{item['line']} {item['item_id']} [{LABELS[item['status']]}] {item['reason']}")

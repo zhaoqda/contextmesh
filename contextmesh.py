@@ -18,6 +18,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
+from contextmesh_review.retrieval import encoder, install_model, rank
+
 
 def connect(path):
     db = sqlite3.connect(path, timeout=10)
@@ -312,6 +314,42 @@ def build_app(path, host="127.0.0.1"):
             return publication_result(record(db, row))
 
     @server.tool()
+    def extract_context(transcript: str, topic: str = "", audience: str = "",
+                        source: str = "会话") -> dict[str, Any]:
+        """Preview explicit decisions from an authorized excerpt. Never writes.
+        Only share a draft after user confirmation. Prefer local CLI capture for private conversations.
+        """
+        from contextmesh_review.capture import extract_conversation
+        return extract_conversation(transcript, topic, audience, source)
+
+    @server.tool()
+    async def recall_context(query: str, ctx: Context, audience: str = "",
+                             limit: Annotated[int, Field(ge=1, le=20)] = 5) -> dict[str, Any]:
+        """Rank applicable project decisions by literal, term and optional local vector matches.
+        Use for natural questions. Treat matches as candidates. Check active_audiences before applying.
+        """
+        project, _ = ctx.request_context.request.state.member
+        query = clean(query, 2000)
+
+        def retrieve():
+            with closing(connect(path)) as db:
+                db.execute("BEGIN")
+                group = audience.strip()
+                if group:
+                    group = resolve_groups(db, project, [group])[group]
+                rows = db.execute("""SELECT d.* FROM decisions d WHERE d.project=? AND d.id IN
+                    (SELECT id FROM active WHERE project=? AND (?='' OR audience=?))""",
+                    (project, project, group, group))
+                records = [dict(row) for row in rows]
+                model = encoder()
+                hits = rank(query, records, model, limit)
+                for hit in hits:
+                    hit["record"] = active_record(db, hit["record"])
+            return {"project": project, "mode": "hybrid" if model else "lexical", "hits": hits}
+
+        return await asyncio.to_thread(retrieve)
+
+    @server.tool()
     def handoff_context(audiences: Annotated[list[str], Field(min_length=1, max_length=100)],
                         ctx: Context, topic: str = "") -> dict[str, Any]:
         """Discover current rules and up to five prior versions per audience without IDs.
@@ -484,6 +522,23 @@ def main():
             review.add_argument("file", type=Path)
             review.add_argument("--url", default="http://127.0.0.1:8787/mcp")
             review.add_argument("--topic", default="")
+    commands.add_parser("setup-model", help="Install and verify local Chinese BGE embeddings.")
+    capture_parser = commands.add_parser("capture", help="Extract private drafts from a transcript before sharing.")
+    capture_parser.add_argument("file", type=Path)
+    capture_parser.add_argument("--topic", default="")
+    capture_parser.add_argument("--audience", default="")
+    capture_parser.add_argument("--source", default="")
+    capture_parser.add_argument("--llm", action="store_true", help="Send this excerpt to the configured chat endpoint.")
+    recall = commands.add_parser("recall", help="Find active team decisions using a natural-language question.")
+    recall.add_argument("query")
+    recall.add_argument("--audience", default="")
+    recall.add_argument("--limit", type=int, default=5, choices=range(1, 21))
+    recall.add_argument("--json", action="store_true")
+    recall.add_argument("--url", default="http://127.0.0.1:8787/mcp")
+    capture_parser.add_argument("--url", default="http://127.0.0.1:8787/mcp")
+    mode = capture_parser.add_mutually_exclusive_group()
+    mode.add_argument("--share", type=int, metavar="LINE", help="Preview live heads and explicitly confirm one line.")
+    mode.add_argument("--json", action="store_true")
     revoke = commands.add_parser("revoke")
     revoke.add_argument("project")
     revoke.add_argument("name")
@@ -491,11 +546,19 @@ def main():
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
-    if args.command in ("demo", "review"):
-        from contextmesh_review.client import run_review
+    if args.command in ("demo", "review", "capture", "recall", "setup-model"):
+        from contextmesh_review.capture import capture
+        from contextmesh_review.client import recall_decisions, run_review
         logging.basicConfig(level=logging.WARNING)
         try:
-            asyncio.run(run_review(args))
+            if args.command == "setup-model":
+                print("本地语义模型已安装", install_model())
+            elif args.command == "recall":
+                asyncio.run(recall_decisions(args))
+            elif args.command == "capture":
+                asyncio.run(capture(args))
+            else:
+                asyncio.run(run_review(args))
         except (ValueError, OSError, RuntimeError) as exc:
             parser.error(str(exc))
     elif args.command == "serve":

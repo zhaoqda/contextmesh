@@ -12,6 +12,7 @@ Alice 把企业试点的登录方式从短信改为邮箱。Bob 接到一份旧�
 | T-18 · 公众注册 | 短语一致 | 短信规则仍在这个范围生效。 |
 | T-19 · 未标明 | 待确认 | 需要补充适用对象。 |
 | T-20 · 企业试点 | 短语一致 | 邮箱用于登录，短信用于验证拒绝路径。 |
+| T-21 · 企业试点 | 待确认 | 安装中文语义模型后，“电子信箱收到一次性口令”可找到邮箱规则，保留给接手者判断。 |
 
 ![ContextMesh 离线报告，左侧筛选清单，右侧对照修订和来源](docs/review.png)
 
@@ -31,7 +32,43 @@ python -m venv .venv
 .venv/bin/contextmesh demo --html review.html
 ```
 
-打开 `review.html`，点选 T-17 和 T-20 查看同一个旧词在两条用例中的不同作用。演示创建临时 SQLite 库、一个回环 HTTP MCP 服务和两个客户端，Alice 发布两版决定，Bob 以只读身份检查[示例文件](contextmesh_review/sample.md)。不需要模型密钥。演示结束时清理临时数据库。报告是独立文件，可离线筛选、搜索、复制建议、导出完整审查记录。
+打开 `review.html`，点选 T-17 和 T-20 查看同一个旧词在两条用例中的不同作用。用前后按钮逐条核对，关闭前导出进度。演示创建临时 SQLite 库、一个回环 HTTP MCP 服务和两个客户端，Alice 从[对话](contextmesh_review/discussion.txt)中提取已确认的变更并在演示库里模拟批准，Bob 以只读身份检查[示例文件](contextmesh_review/sample.md)。不需要模型密钥。演示结束时清理临时数据库。报告是独立文件，可离线筛选、搜索、复制建议、导出完整审查记录。
+
+## 把对话中的决定交给同事
+
+在源码目录安装并激活虚拟环境。第一次预览可离线运行。
+
+```sh
+contextmesh capture contextmesh_review/discussion.txt
+```
+
+示例第 2 行讨论人脸识别，第 3 行决定企业试点改用邮箱，第 4 行仍在询问欢迎页。默认提取器按行识别中文确认措辞、动作和人群，只生成第 3 行的草稿。可用 `--topic 登录验证` 补充主题，或用 `--audience 企业试点` 补充缺失的人群。后续决定覆盖前文会将旧稿标为 superseded，撤回和局部覆盖会要求复核。含分享限制的摘录会被拦下。复杂口语、跨行指代以及隐含条件仍需人工检查。
+
+服务启动并设置 `CONTEXTMESH_TOKEN` 后，用下方命令选择一条。此时先读取现行范围，展示项目、发布人、依据、父版本和拟共享内容。输入 `YES` 才会调用发布工具。其他输入取消。仅提交已确认的结论与来源定位，逐行原话留在本机。想让同事查到原始出处，可传 `--source` 指定可访问的会议记录名称或链接。
+
+```sh
+contextmesh capture contextmesh_review/discussion.txt --share 3
+```
+
+如需模型处理更自由的措辞，可以显式加 `--llm`。这会把选定文件全文和主题、人群提示发送给指定的 OpenAI 兼容 Chat Completions 接口。用 `CONTEXTMESH_CHAT_URL` 指定完整 HTTPS 地址或本机 HTTP 地址，`CONTEXTMESH_CHAT_MODEL` 指定模型名，按需设置 `CONTEXTMESH_CHAT_KEY`。接口需支持 JSON 输出。客户端核对行号、结论原文、短语和来源范围，仍需人工确认。请只选择有权发送的对话片段。
+
+## 用自然语言找决定
+
+基础安装按字面命中和中文双字词重合度排序。可选的中文向量模型在本机运行。需要在执行检索的环境中安装，MCP 查询使用服务端模型，Markdown 审查使用客户端模型。
+
+```sh
+python -m pip install ".[semantic]"
+contextmesh setup-model
+contextmesh demo --html semantic-review.html
+```
+
+安装命令从 Hugging Face 下载约 24 MB 的固定版本 [BGE small zh v1.5 量化模型](https://huggingface.co/Xenova/bge-small-zh-v1.5) 和分词器，校验 SHA-256 后加载。默认目录为 `~/.cache/contextmesh/bge-small-zh-v1.5`，可用 `CONTEXTMESH_MODEL_DIR` 指定。安装后重启已运行的服务。推理使用 CPU，无需向外部服务发送查询和决定。
+
+```sh
+contextmesh recall "退货后钱什么时候能到账" --audience 公众 --limit 3
+```
+
+`recall` 需要连接已有的项目服务并设置成员凭据。未指定人群时返回项目内的候选及生效范围。混合模式按字面命中、词项重合度和向量余弦相似度排序。缺少共同词时，向量相似度达到 0.55 才会列入候选，这是初始阈值。每次只对授权项目的生效决定打分，进程内缓存文档向量，首次查询的耗时随决定数量增加。通过 `--json` 查看各项的命中理由及检索模式。相似度不代表正确概率，审查报告中的语义候选一律待确认。
 
 ## 给团队开一个持久项目
 
@@ -81,6 +118,8 @@ contextmesh review acceptance.md --topic 登录验证 --json
 
 | 工具 | 行为 |
 |---|---|
+| extract_context | 从获准传给项目服务的对话摘录提取草稿，保留行号和原句。只预览，不写库。 |
+| recall_context | 按自然语言问题召回当前生效的决定，支持人群限定和相关性排序。 |
 | publish_context | 发布确认的主题、结论、来源和明确的人群；替代时携带各目标人群的现行 ID 数组，只更新指定人群。与现行版本不符时拒绝覆盖。 |
 | search_context | 按子串和可选的人群过滤当前决定。每页最多 50 个决定。active_audiences 列出该决定仍生效的全部人群，audiences 记录发布时范围。 |
 | handoff_context | 给定人群和可选主题，返回规范人群、当前规则、各人群至多五个前序版本和同一快照下的变更游标。 |
@@ -90,7 +129,7 @@ contextmesh review acceptance.md --topic 登录验证 --json
 | recent_context | 分页读取项目历史、发布人、替代关系、撤回标记及当前有效人群。 |
 | withdraw_context | 撤回自己的一条决定。旧版不会自动复活。 |
 
-每枚 token 只绑定一位成员及一个项目，数据库只保存 token 摘要。人群标签是业务规则的适用范围；项目成员均能读取项目内的共享记录。首版采用发布即生效、精确人群标签和文本检索。跨项目搜索、后台订阅通知、语义搜索与自主任务分派属于后续设计。
+每枚 token 只绑定一位成员及一个项目，数据库只保存 token 摘要。人群标签是业务规则的适用范围；项目成员均能读取项目内的共享记录。首版采用发布即生效、精确人群标签和文本检索。跨项目搜索、后台订阅通知与自主任务分派属于后续设计。
 
 ### 接手时只看新增变化
 
