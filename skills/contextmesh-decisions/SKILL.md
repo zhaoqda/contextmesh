@@ -5,7 +5,7 @@ display_name_en: Decision Impact Check
 description: 识别明确敲定的团队决定，按自然语言提问检索现行依据。需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
 description_zh: 对照项目决定检查现有验收清单，找出具体过时条目、保留项和待澄清项。
 description_en: Review existing acceptance criteria against scoped project decisions and cite the exact change needed.
-version: "0.7.0"
+version: "0.7.1"
 author: ContextMesh contributors
 ---
 
