@@ -10,8 +10,10 @@ from pathlib import Path
 
 import httpx
 
-from contextmesh import connect, grant, initialize, initialize_search
-from examples.demo import ROOT, call, running, session
+from contextmesh import connect, grant, initialize, initialize_search, set_alias
+from contextmesh_review.client import call, running, session
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestHandoff(unittest.IsolatedAsyncioTestCase):
@@ -93,6 +95,68 @@ class TestHandoff(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(history[0]["replaces"], [first["id"]])
             self.assertEqual(history[1]["active_audiences"], ["公众"])
 
+    async def test_handoff_uses_scoped_ancestry_after_merge(self):
+        async with self.clients():
+            first, second = await self.fork()
+            merged = await self.publish(audiences=["公众", "试点", "访客"], decision="统一用扫码登录",
+                                        replaces=[second["id"], first["id"]], phrase="扫码登录")
+            result = await call(self.b, "handoff_context", audiences=["公众", "试点", "访客"])
+            lineage = {r["audience"]: [v["id"] for v in r["previous"]] for r in result["rules"]}
+            self.assertEqual(lineage, {"公众": [first["id"]], "试点": [second["id"], first["id"]], "访客": []})
+            self.assertEqual({r["id"] for r in result["rules"]}, {merged["id"]})
+            self.assertEqual((await call(self.b, "handoff_context", audiences=["公众"], topic="支付"))["rules"], [])
+            with self.assertRaises(ValueError):
+                await self.publish(topic="新主题", decision="短信", phrase="密码")
+
+    async def test_alias_across_reads_and_writes(self):
+        async with self.clients():
+            first = await self.publish()
+            set_alias(self.db, "Login", "首批客户", "试点")
+            event = await call(self.b, "handoff_context", audiences=["首批客户"])
+            self.assertEqual(event["audiences"], {"首批客户": "试点"})
+            self.assertEqual((await call(self.b, "search_context", audience="首批客户"))[0]["id"], first["id"])
+            self.assertEqual((await call(self.b, "check_reference", id=first["id"],
+                                         audience="首批客户"))["status"], "current")
+            second = await self.publish(audiences=["首批客户"], decision="邮箱", replaces=first["id"])
+            self.assertEqual(second["audiences"], ["试点"])
+            report = await call(self.b, "review_checklist", items=[
+                {"item_id": "X", "audience": "首批客户", "reference_id": first["id"]}])
+            self.assertEqual(report["items"][0]["current_id"], second["id"])
+            with self.assertRaises(ValueError):
+                set_alias(self.db, "Login", "公众", "试点")
+            with self.assertRaises(ValueError):
+                set_alias(self.db, "Login", "首批客户", "公众")
+            set_alias(self.db, "Login", "首批客户", None)
+            self.assertEqual(await call(self.b, "search_context", audience="首批客户"), [])
+
+    async def test_reader_cannot_write_even_after_token_rotation(self):
+        async with self.clients():
+            first = await self.publish()
+            grant(self.db, "Login", "Alice", "reader")
+            key = grant(self.db, "Login", "Alice")
+            async with session(self.url, key) as reader:
+                self.assertEqual((await call(reader, "handoff_context", audiences=["试点"]))["role"], "reader")
+                with self.assertRaisesRegex(ValueError, "Editor token required"):
+                    await call(reader, "withdraw_context", id=first["id"])
+                with self.assertRaisesRegex(ValueError, "Editor token required"):
+                    await call(reader, "publish_context", **(self.base | {"topic": "支付"}))
+                self.assertEqual(len(await call(reader, "recent_context")), 1)
+
+    async def test_change_cursor_and_idempotent_withdrawal(self):
+        async with self.clients():
+            first, second = await self.fork()
+            snapshot = await call(self.b, "handoff_context", audiences=["公众"])
+            await self.publish(audiences=["试点"], decision="邮箱", replaces=first["id"])
+            for _ in range(2):
+                await call(self.a, "withdraw_context", id=first["id"])
+            feed = await call(self.b, "context_changes", after=snapshot["cursor"])
+            self.assertEqual([r["kind"] for r in feed["events"]], ["withdrawn"])
+            self.assertEqual(feed["events"][0]["audiences"], ["公众"])
+            self.assertEqual((await call(self.b, "context_changes", after=feed["cursor"]))["events"], [])
+            self.assertEqual((await call(self.b, "context_changes"))["events"][1]["decision_id"], second["id"])
+            with self.assertRaises(ValueError):
+                await call(self.b, "context_changes", after=feed["cursor"] + 1)
+
     async def test_project_isolation(self):
         async with self.clients():
             first = await self.publish(decision="短信验证码")
@@ -101,6 +165,8 @@ class TestHandoff(unittest.IsolatedAsyncioTestCase):
                 for query in ("", "短信", "验证码"):
                     self.assertEqual(await call(x, "search_context", query=query), [])
                 self.assertEqual(await call(x, "recent_context"), [])
+                self.assertEqual((await call(x, "context_changes"))["events"], [])
+                self.assertEqual((await call(x, "handoff_context", audiences=["公众"]))["rules"], [])
                 args = dict(id=first["id"], audience="公众")
                 self.assertEqual((await call(x, "check_reference", **args))["status"], "unknown_reference")
                 report = await call(x, "review_checklist", items=[
@@ -157,6 +223,12 @@ class TestHandoff(unittest.IsolatedAsyncioTestCase):
             for i in range(52):
                 row = await self.publish(topic=f"验收规则{i}", audiences=[" B ", "A", "B"])
                 ids.append(row["id"])
+            feed = await call(self.b, "context_changes")
+            self.assertTrue(feed["has_more"])
+            self.assertEqual(feed["cursor"], 50)
+            tail = await call(self.b, "context_changes", after=feed["cursor"])
+            self.assertEqual([e["seq"] for e in tail["events"]], [51, 52])
+            self.assertFalse(tail["has_more"])
             with closing(connect(self.db)) as db, db:
                 db.execute("UPDATE decisions SET created='2026-01-01'")
             for query in ("", "验收规则"):
@@ -199,6 +271,7 @@ class TestStorage(unittest.TestCase):
             indexed = initialize(path)
             initialize(path)
             with closing(connect(path)) as db:
+                self.assertEqual([tuple(r) for r in db.execute("SELECT * FROM scope_parents")], [("d2", "公众", "d1")])
                 self.assertEqual(db.execute("PRAGMA journal_mode").fetchone()[0], "wal")
                 self.assertEqual([tuple(r) for r in db.execute("SELECT * FROM revision_parents")], [("d2", "d1")])
                 if indexed:

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ContextMesh · 交接审查</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f302e;--dim:#637471;--edge:#dbe3e1;--teal:#006e60;--green:#107560;--pale:#e7f6f0;--red:#b6402a;--amber:#966014}
+body{margin:0;background:#f5f7f6;color:var(--ink);font:14px/1.65 Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:hover{background:#edf3f1}
+#message:empty{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid #53978c;outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.wrap{width:min(1180px,92%);margin:auto}
+nav,.row,.brand,.tools,.tabs,.about{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}
+nav{height:70px}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:10px}
+.logo{position:relative;background:#07594d;width:32px;height:32px;border-radius:10px;display:grid;grid-template-columns:7px 7px;gap:4px;justify-content:center;align-content:center;transform:rotate(-6deg)}
+.logo i{height:7px;background:#b2f2ca;border-radius:2px}.logo i:nth-child(2){background:white;transform:translate(2px,-2px)}
+.about{color:var(--dim);gap:9px}.avatar{background:#e3eee9;border-radius:50%;color:#135e51;height:30px;width:30px;display:grid;place-items:center;font-weight:bold}
+.divider{border-left:1px solid var(--edge);height:20px;margin:0 9px}
+.intro{margin:36px 0 28px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4;letter-spacing:-.8px}
+.meta{color:var(--dim);font-size:13px;margin-top:7px;overflow-wrap:anywhere}
+.primary,.outline{padding:9px 16px;border-radius:8px;font-weight:600;font-size:13px}
+.primary{background:#075e51;color:white}.primary:hover{background:#03473e}
+.outline{background:white;border:1px solid var(--edge)}
+.layout{display:grid;grid-template-columns:minmax(350px,39%) minmax(0,1fr);align-items:start;gap:22px}
+.panel{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 3px 9px #153c2d04;overflow:hidden}
+.toolbar{padding:18px 18px 0}
+.tabs{gap:14px;overflow:auto}
+.tabs button{white-space:nowrap;padding:13px 0;color:var(--dim);font-size:13px;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
+.tabs button span{font:12px monospace;margin-left:5px}
+input{width:100%;border:1px solid var(--edge);border-radius:8px;background:#fafbfb;padding:9px 13px;font-size:13px}
+#cases{max-height:62vh;overflow:auto}
+.case{border-top:1px solid #e6ebe9;display:block;width:100%;text-align:left;padding:18px 20px}
+.case[aria-pressed=true]{background:#eff8f5;box-shadow:inset 3px 0 var(--teal)}
+.case .text{display:block;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#50625f}
+.case strong{font:600 13px monospace;margin-right:10px;color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-weight:600;font-size:12px;border-radius:6px;white-space:nowrap}
+.pill:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+.review{color:var(--red);background:#fff0eb}.aligned{color:var(--green);background:#e4f5eb}.unknown{color:var(--amber);background:#fff3d9}
+#detail{padding:26px 30px;overflow-wrap:anywhere}
+h2{font-size:21px}h3{font-size:14px;letter-spacing:.3px}
+.note{margin:15px 0 20px;color:#455651}
+.diff{border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.block{padding:16px 20px;line-height:1.9;font-size:16px}
+.block b{display:block;font-size:12px;letter-spacing:.5px;font-weight:600;color:var(--dim);margin-bottom:5px}
+.block.new{background:#f0faf5;border-top:1px solid #cfebde}
+.block.new b{color:var(--teal)}
+del,ins{padding:2px 1px;border-radius:3px}
+del{color:#972c1f;background:#ffded6}ins{color:#04644b;background:#bcecd3;text-decoration:none;font-weight:600}
+.action{display:flex;justify-content:flex-end;margin-top:12px}
+.evidence{border-top:1px solid var(--edge);padding-top:21px;margin-top:21px}
+.history{padding:16px 0 0 22px;position:relative}
+.history:before{content:"";position:absolute;left:3px;top:26px;background:#dce6e3;width:2px;height:100%}
+.history:last-child:before{display:none}
+.history:after{content:"";position:absolute;left:0;top:24px;background:#9caca9;width:8px;height:8px;border-radius:100%}
+.history.live:after{background:#078169;box-shadow:0 0 0 4px #e0f5ee}
+.history.live b{color:var(--teal)}.history .meta{margin-top:3px}
+code{font-size:12px;user-select:all}
+.empty{padding:32px;color:var(--dim);text-align:center}
+footer{padding:20px 0 32px;font-size:12px;color:var(--dim)}
+#message{color:var(--teal);font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{margin:23px 0 18px}#detail{padding:20px}#cases{max-height:295px}.about{font-size:12px}.tabs{gap:8px}.tabs button{font-size:12px}.brand{font-size:18px}h1{font-size:24px}nav{height:60px}.divider,.avatar{display:none}.case{padding:13px 16px}.tabs{justify-content:space-between}.toolbar{padding:14px 12px 0}.row{flex-wrap:wrap}.tools{flex-wrap:wrap}.wrap{width:94%}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ContextMesh</div>
+<div class="about"><span id="project"></span><span class="divider"></span><span id="avatar" class="avatar"></span><span id="member"></span></div></nav></header>
+<main class="wrap">
+<div class="row intro"><div><h1>交接清单审查</h1><p id="file" class="meta"></p></div>
+<div class="tools"><span id="message" role="status"></span><button class="primary" id="download">导出审查记录 ↓</button></div></div>
+<div class="layout">
+<section class="panel" aria-label="验收用例"><div class="toolbar"><input type="search" id="search" placeholder="搜索用例、适用对象或原文" aria-label="搜索用例"><div class="tabs" id="tabs"></div></div>
+<div id="cases"></div></section>
+<section class="panel" id="detail" aria-label="审查依据" aria-live="polite"></section>
+</div>
+<footer>本地快照 · 按已确认的人群和关键短语匹配。请结合上下文复核建议，原始清单由你决定何时修改。</footer>
+</main>
+<script id="data" type="application/json">__REPORT_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent);
+const labels = {all:'全部', review:'需复核', unknown:'待确认', aligned:'短语一致'};
+const $ = id => document.getElementById(id);
+function el(tag, text='', cls='') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = cls;
+  return element;
+}
+$('file').textContent = [data.file, data.items.length+' 条用例', new Date(data.created).toLocaleString('zh-CN',{hour12:false})].join('   ·   ');
+$('project').textContent = data.project;
+$('member').textContent = data.member;
+$('avatar').textContent = data.member.slice(0,1).toUpperCase();
+let filter = 'all';
+let chosen = data.items.find(i => i.status === 'review') || data.items[0];
+function badge(item) {return el('span',labels[item.status],'pill '+item.status)}
+function block(label,text,term,kind) {
+  const box = el('div','','block '+kind);
+  box.append(el('b',label));
+  const parts = term ? text.split(term) : [text];
+  parts.forEach((part,index) => {
+    if (index) box.append(el(kind==='new'?'ins':'del',term));
+    box.append(document.createTextNode(part));
+  });
+  return box;
+}
+function show(item) {
+  const detail = $('detail');
+  detail.replaceChildren();
+  if (!item) {detail.append(el('p','没有符合条件的用例。','empty'));return}
+  const head = el('div','','row');
+  head.append(el('h2',item.item_id+'  ·  '+(item.audience||'未标明')),badge(item));
+  const alias = item.canonical && item.canonical!==item.audience ? '  ·  对应人群 '+item.canonical : '';
+  detail.append(head,el('p',data.file+'  ·  第 '+item.line+' 行'+alias,'meta'),el('p',item.reason,'note'));
+  const diff = el('div','','diff');
+  diff.append(block('清单原文',item.action,item.suggestion?item.evidence[0].previous[0].phrase:'','old'));
+  if (item.suggestion) diff.append(block('建议修订',item.suggestion,item.evidence[0].phrase,'new'));
+  detail.append(diff);
+  if (item.suggestion) {
+    const bar = el('div','','action'), copy = el('button','复制建议','outline');
+    copy.onclick = async () => {
+      try {await navigator.clipboard.writeText(item.suggestion);copy.textContent='已复制'}
+      catch {const range=document.createRange(); range.selectNodeContents(diff.lastChild);window.getSelection().removeAllRanges();window.getSelection().addRange(range);copy.textContent='已选中，请手动复制'}
+    };
+    bar.append(copy);detail.append(bar);
+  }
+  for (const match of item.evidence) {
+    const section = el('div','','evidence');
+    section.append(el('h3','决定依据  /  '+match.current.topic));
+    for (const rule of [match.current,...match.previous]) {
+      const live = rule===match.current;
+      const entry = el('div','','history'+(live?' live':''));
+      const title = el('p');title.append(el('b',live?'现行  ':'曾用  '),document.createTextNode(rule.decision));
+      entry.append(title,el('p',[rule.author,rule.source,new Date(rule.created).toLocaleDateString('zh-CN')].join('  ·  '),'meta'),el('code',rule.id,'meta'));
+      section.append(entry);
+    }
+    detail.append(section);
+  }
+}
+function redraw() {
+  const query = $('search').value.trim().toLowerCase();
+  const rows = data.items.filter(i => (filter==='all'||i.status===filter) && [i.item_id,i.audience,i.action,i.canonical].join(' ').toLowerCase().includes(query));
+  if (!rows.includes(chosen)) chosen=rows[0];
+  for (const tab of $('tabs').children) tab.setAttribute('aria-pressed',tab.dataset.key===filter);
+  $('cases').replaceChildren();
+  for (const item of rows) {
+    const button=el('button','','case'), top=el('span','','row'), name=el('span');
+    name.append(el('strong',item.item_id),document.createTextNode(item.audience||'未标明'));
+    top.append(name,badge(item));button.append(top,el('span',item.action,'text'));
+    button.setAttribute('aria-pressed',chosen===item);
+    button.onclick=()=>{
+      chosen=item;
+      for(const b of $('cases').children) b.setAttribute('aria-pressed',b===button);
+      show(item);
+      if(innerWidth<=850) $('detail').scrollIntoView({block:'start'});
+    };
+    $('cases').append(button);
+  }
+  show(chosen);
+}
+for(const [key,name] of Object.entries(labels)) {
+  const tab = el('button',name);
+  tab.append(el('span',key==='all'?data.items.length:data.counts[key]));
+  tab.dataset.key=key;tab.onclick=()=>{filter=key;redraw()};
+  $('tabs').append(tab);
+}
+$('search').oninput=redraw;
+$('download').onclick=()=>{
+  const lines = [data.project+' / '+data.file, data.created];
+  for(const item of data.items) {
+    lines.push('',item.item_id+' · '+item.audience+' · L'+item.line+' · '+labels[item.status], item.action,item.reason);
+    if(item.suggestion) lines.push('建议  '+item.suggestion);
+    for(const hit of item.evidence) lines.push('依据  '+[hit.current.decision,hit.current.author,hit.current.source,hit.current.id].join(' · '));
+  }
+  const link=el('a');link.download='contextmesh-review.txt';
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  $('message').textContent='已导出全部 '+data.items.length+' 条';
+};
+redraw();
+</script>
+</body></html>

@@ -5,7 +5,7 @@ display_name_en: Decision Impact Check
 description: 需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
 description_zh: 对照项目决定检查现有验收清单，找出具体过时条目、保留项和待澄清项。
 description_en: Review existing acceptance criteria against scoped project decisions and cite the exact change needed.
-version: "0.5.0"
+version: "0.6.0"
 author: ContextMesh contributors
 ---
 
@@ -16,9 +16,12 @@ author: ContextMesh contributors
 ## 已连接 ContextMesh 共享服务时
 
 连接器提供 search_context 时，优先使用项目服务。个人 token 决定项目身份，不索取或展示 token。
+- 审交接清单或起草验收用例时，即使用户没有提醒“需求有变”，也从材料提取明确的人群，用 handoff_context 查询。只提交人群名称和可选的准确主题，正文留在本地。响应的 audiences 将别名映射到规范名称，rules 列出当前决定和该人群最近的 previous 版本。人群不明时保留为待澄清。不要自行猜测同义人群或把历史版本当成现行依据。
+- 已知本项目上次的 cursor 时，用 context_changes(after=cursor) 获取增量，按 has_more 翻页。读取变更后再核对受影响人群的现行决定。只在用户允许的项目记忆里保存游标。服务未提供这些工具时，按下方 search_context 步骤查找。
+- role 为 reader 时仅查询。发布前，如存在能代表正向要求的明确短语，将原文中 2–120 字的短语作为 phrase 一起展示给发布者确认；复杂例外可省略。引用团队依据时附上决定 ID、发布人和来源。
 - 在用户确认共享前，先用 search_context 检查主题和人群的现行条款。确认摘要、来源、共享项目和受影响人群后调用 publish_context。更新时将本次目标人群的所有现行决定 ID 去重组成 replaces 数组。合并分叉时同时提交各分支 ID。收到 version_conflict 时，根据 structuredContent.error.current_heads 列出目标人群、当前版本和作者，重查并确认后再提交。
 - 搜索用简短主题关键词，未命中时用空查询列出现行口径，按需翻页。输出中引用 id、source 和 active_audiences。每页最多 50 个决定，以 active_audiences 数组为当前适用人群，audiences 是发布时的范围。
-- 检查整份清单时，提取每项 item_id（原编号或文件行号）、audience 和 reference_id。调用 review_checklist，每批最多 100 项。仅传这三个字段，缺少人群或 ID 时留空，不推测。按返回的 items 对应原文，用 current_id 在 decisions 查找当前决定及来源；多批时把 counts 相加，各批的快照时间可能不同。
+- 清单中已标注决定 ID 时，提取这些条目的 item_id（原编号或文件行号）、audience 和 reference_id。调用 review_checklist，每批最多 100 项。仅传这三个字段，缺少人群或 ID 时留空，不推测。按返回的 items 对应原文，用 current_id 在 decisions 查找当前决定及来源；多批时把 counts 相加，各批的快照时间可能不同。
 - 优先列出 needs_review 的原文、现行决定和出处，结合上下文区分“只需更新引用”和“验收动作也要改”。current 表示该人群的引用仍有效。对其余项明确说明缺字段、未知引用、人群不符或暂无规则。只查单条引用时可用 check_reference。旧服务没有批量工具时，用单条工具逐项核对有效输入。未经用户要求不修改清单。
 - recent_context 用于交接和追溯；历史记录不能直接作为当前规则。撤回本人决定时核对 ID 和用户意图后调用 withdraw_context。
 - 服务不可达或未授权时提示连接问题。只有用户选择本地文件模式时才切换数据源。以下目录读写流程适用于本地模式，清单审查原则适用于两种模式。
