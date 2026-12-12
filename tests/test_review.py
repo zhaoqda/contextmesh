@@ -32,6 +32,15 @@ class TestReview(unittest.TestCase):
                 self.assertEqual(self.check(action)["status"], "unknown")
                 self.assertEqual(self.check(action)["suggestion"], "")
 
+    def test_explanation_uses_the_current_audience_and_matched_phrases(self):
+        item = self.check("短信验证后登录")
+        self.assertIn("企业", item["reason"])
+        self.assertIn("短信验证", item["reason"])
+        self.assertIn("邮箱验证", item["reason"])
+        reverse = self.check("邮箱验证成功；短信验证必须失败")
+        self.assertIn("反向", reverse["reason"])
+        self.assertEqual(reverse["suggestion"], "")
+
     def test_withdrawn_predecessor_and_overlapping_terms(self):
         old = self.rule["previous"][0] | {"withdrawn": True}
         self.assertEqual(self.check("短信验证", previous=[old])["status"], "unknown")

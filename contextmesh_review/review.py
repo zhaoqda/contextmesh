@@ -69,23 +69,24 @@ def inspect_rule(action, rule):
                 "previous": [p | {"phrase": word} for word, p in old.items()], "phrase": current}
     if (not current or UNCERTAIN.search(action) or len(old) > 1 or
             NEGATIVE.search(rule["decision"]) or any(NEGATIVE.search(p["decision"]) for p in old.values())):
-        return evidence, "unknown", "原文有多种解释，请对照决定确认。", ""
+        return evidence, "unknown", "仅凭这句话还无法判断该怎么改。请核对规则的适用条件。", ""
     clauses = [s for s in re.split(r"[。；;！!\n]", action) if s]
     now = [s for s in clauses if current in s]
     positive = bool(now) and all(not NEGATIVE.search(s) for s in now)
     if not old:
         if positive:
-            return evidence, "aligned", "原文包含当前规则的关键短语。", ""
-        return evidence, "unknown", "当前短语出现在否定语句中，请确认测试目的。", ""
+            return evidence, "aligned", f"清单和现行规则都用了“{current}”。", ""
+        return evidence, "unknown", f"“{current}”出现在否定句里。这条用例要验证失败的情况吗？", ""
     prior = next(iter(old))
     before = [s for s in clauses if prior in s]
     if prior in current or current in prior or any(current in s for s in before):
-        return evidence, "unknown", "新旧表述重叠，需结合原句判断。", ""
+        return evidence, "unknown", "新旧说法有重叠。请确认这条用例要验证哪一种。", ""
     if all(NEGATIVE.search(s) for s in before) and positive:
-        return evidence, "aligned", "新方式用于正向验证，旧方式用于反向验证。", ""
+        return evidence, "aligned", f"“{current}”用于正向测试，“{prior}”用于反向测试。", ""
     if has_current or any(NEGATIVE.search(s) for s in before):
-        return evidence, "unknown", "旧表述可能用于反向测试，请核对预期结果。", ""
-    return evidence, "review", "原文沿用了被替代的表述。", action.replace(prior, current)
+        return evidence, "unknown", f"这里提到“{prior}”，是为了测试失败的情况吗？", ""
+    reason = f"{rule['audience']}已改用“{current}”，清单里还是“{prior}”。"
+    return evidence, "review", reason, action.replace(prior, current)
 
 
 def review(rows, snapshot, filename, model=None):
@@ -96,21 +97,21 @@ def review(rows, snapshot, filename, model=None):
         matches = [match for r in rules if (match := inspect_rule(row["action"], r))]
         status, suggestion = "unknown", ""
         if not group:
-            reason = "请确认这条用例适用于哪一组用户。"
+            reason = "请先补上适用对象，才能查到对应的规则。"
         elif not rules:
-            reason = "该人群在所选范围内没有生效决定，请确认名称或补充依据。"
+            reason = f"没查到适用于“{group}”的现行规则。请核对人群名称和查询范围。"
         elif not matches:
-            reason = "没有匹配的关键短语，请人工核对相关决定。"
+            reason = "没找到匹配的规则。请核对清单里的用词。"
             for hit in rank(row["action"], rules, model, limit=3):
                 rule = hit.pop("record")
                 evidence = {"current": {k: v for k, v in rule.items() if k != "previous"},
                             "previous": [], "phrase": "", "retrieval": hit}
                 matches.append((evidence, "unknown", "", ""))
             if matches:
-                reason = "找到了可能相关的决定。请核对含义和适用条件，暂不建议替换。"
+                reason = "找到了相似的说法。请核对相关规则是否适用于这条用例。"
 
         elif len(matches) > 1:
-            reason = "原文命中多个主题，请确认适用的决定。"
+            reason = "这段话涉及多条规则。请先确认该按哪条核对。"
         else:
             _, status, reason, suggestion = matches[0]
         findings.append({**row, "canonical": group, "status": status, "reason": reason,

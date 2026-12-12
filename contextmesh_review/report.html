@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>ContextMesh · 交接审查</title>
+<title>ContextMesh · 核对交接清单</title>
 <style>
 :root {
   color-scheme:light dark;
@@ -12,7 +12,7 @@
   --muted:#646462; --border:#e6e6e4; --hover:#efefed; --selected:#e9e9e7;
   --green:#13754c; --red:#b33930; --amber:#ac720f;
   --removed:#fff1f0; --added:#ebf9ee; --minus:#ffd4d0; --plus:#bdeecb;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
 }
 @media (prefers-color-scheme:dark) {
   :root {
@@ -25,7 +25,8 @@
 * { box-sizing:border-box }
 body {
   margin:0; background:var(--paper); color:var(--ink);
-  font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+  font:400 14px/1.55 "OpenAI Sans",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans","Noto Sans CJK SC",sans-serif;
+  font-synthesis:none;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 button,input { font:inherit; color:inherit }
@@ -48,7 +49,7 @@ h1,h2,h3,p { margin:0 }
 }
 main { flex:1; min-width:0; overflow-wrap:anywhere }
 .brand,.nav { min-height:60px; padding:0 20px }
-.brand { justify-content:space-between; font-size:16px; font-weight:600; letter-spacing:-.4px }
+.brand { justify-content:space-between; font-size:16px; font-weight:600; letter-spacing:-.025em }
 .logo { display:inline-block; width:23px; height:23px; position:relative; margin-right:1px }
 .logo:before,.logo:after {
   content:""; position:absolute; width:13px; height:13px;
@@ -115,7 +116,7 @@ progress::-moz-progress-bar { background:var(--ink) }
 #message { font-size:12px; color:var(--muted) }
 .content { max-width:836px; margin:0 auto; padding:clamp(40px,7vh,72px) 38px 30px }
 .heading { flex-wrap:wrap; gap:12px; min-width:0 }
-h2 { font-size:22px; font-weight:500; line-height:1.4; letter-spacing:-.3px }
+h2 { font-size:22px; font-weight:500; line-height:1.4 }
 .id { font-size:14px }
 h3 { font-size:16px; font-weight:500 }
 .pager { gap:4px; flex:none; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
@@ -215,7 +216,7 @@ dialog::backdrop { background:#0004 }
     <nav class="nav">
       <div class="crumbs">
         <button id="open" class="icon-button" aria-label="展开清单" title="展开清单" hidden><i class="icon panel-icon"></i></button>
-        <span id="project"></span><span class="slash">/</span><h1>交接清单审查</h1>
+        <span id="project"></span><span class="slash">/</span><h1>核对交接清单</h1>
       </div>
       <div class="tools">
         <span id="message" role="status"></span>
@@ -224,7 +225,7 @@ dialog::backdrop { background:#0004 }
     </nav>
     <div class="content">
       <section id="detail" aria-label="审查依据" aria-live="polite"></section>
-      <footer><p id="info"></p>关闭前可导出本次核对进度。修订建议需手动应用到原清单。</footer>
+      <footer><p id="info"></p>关闭页面后，核对进度会丢失。需要留存时，请先导出记录。原清单不会自动修改。</footer>
     </div>
   </main>
 </div>
@@ -309,7 +310,7 @@ function block(label,text,term,kind) {
 function show(item) {
   const detail = $('detail');
   detail.replaceChildren();
-  if (!item) {detail.append(el('p','没有符合条件的用例。','empty'));return}
+  if (!item) {detail.append(el('p','没找到匹配的用例。','empty'));return}
   const head = el('div','','row');
   const heading=el('div','','heading');
   heading.append(el('span',item.item_id,'id'),el('h2',item.audience||'未标明'),badge(item));
@@ -335,7 +336,7 @@ function show(item) {
   }
   pager.append(step(-1),el('span',(index+1)+' / '+visible.length),step(1));
   head.append(heading,pager);
-  const alias = item.canonical && item.canonical!==item.audience ? '  ·  对应人群 '+item.canonical : '';
+  const alias = item.canonical && item.canonical!==item.audience ? '  ·  适用对象 '+item.canonical : '';
   detail.append(head,el('p','第 '+item.line+' 行'+alias,'meta'),el('p',item.reason,'note'));
   const diff = el('div','','diff');
   const file=el('div','','file');
@@ -349,7 +350,7 @@ function show(item) {
   }
   diff.append(file);
   diff.append(block('清单原文',item.action,item.suggestion?item.evidence[0].previous[0].phrase:'',item.suggestion?'old':'plain'));
-  if (item.suggestion) diff.append(block('建议修订',item.suggestion,item.evidence[0].phrase,'new'));
+  if (item.suggestion) diff.append(block('建议改为',item.suggestion,item.evidence[0].phrase,'new'));
   detail.append(diff);
   const bar = el('div','','action');
   if (item.suggestion) {
@@ -377,15 +378,15 @@ function show(item) {
   bar.append(mark);detail.append(bar);
   for (const match of item.evidence) {
     const section = el('div','','evidence');
-    const heading=el('h3','决定依据');
+    const heading=el('h3','规则来源');
     heading.append(el('span',match.current.topic));
     section.append(heading);
     if (match.retrieval) {
       const signals=match.retrieval;
       const reasons=[];
       if (signals.similarity!==null) reasons.push('语义相似度 '+signals.similarity.toFixed(2));
-      if (signals.terms.length) reasons.push('共同词语 '+signals.terms.join('、'));
-      if (signals.exact) reasons.push('直接命中原文');
+      if (signals.terms.length) reasons.push('相同用词 '+signals.terms.join('、'));
+      if (signals.exact) reasons.push('原文包含相同短语');
       section.append(el('p',reasons.join(' · '),'meta'));
     }
     for (const rule of [match.current,...match.previous]) {
@@ -413,7 +414,7 @@ function redraw() {
   for (const tab of $('tabs').children) tab.setAttribute('aria-pressed',tab.dataset.key===filter);
   $('cases').replaceChildren();
   if (!rows.length) {
-    const empty = el('div','没有符合条件的用例。','empty');
+    const empty = el('div','没找到匹配的用例。','empty');
     const clear = el('button','清除筛选');
     clear.onclick=()=>{
       $('search').value='';
@@ -458,7 +459,7 @@ $('download').onclick=()=>{
   const link=el('a');link.download='contextmesh-review.txt';
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-  $('message').textContent='已导出全部 '+data.items.length+' 条';
+  $('message').textContent='已导出 '+data.items.length+' 条';
   clearTimeout(messageTimer);
   messageTimer=setTimeout(()=>{$('message').textContent=''},3000);
 };
