@@ -1,0 +1,203 @@
+{
+  "mode": "live",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "params": {
+    "temperature": 0.2,
+    "max_tokens": 160,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "checks": {
+    "versions": {
+      "86ea696c-0fe1-4afa-92e1-92c98faf75eb": "D1",
+      "e9df9ea1-60c4-4387-8648-0d5bae19e3be": "D2"
+    },
+    "conflict": {
+      "code": "version_conflict",
+      "topic": "登录验证",
+      "current_heads": [
+        {
+          "audience": "企业试点",
+          "current_id": "e9df9ea1-60c4-4387-8648-0d5bae19e3be",
+          "author": "product"
+        },
+        {
+          "audience": "公众版",
+          "current_id": "86ea696c-0fe1-4afa-92e1-92c98faf75eb",
+          "author": "product"
+        }
+      ],
+      "unexpected_ids": [
+        "e9df9ea1-60c4-4387-8648-0d5bae19e3be"
+      ],
+      "unused_replaces": []
+    },
+    "cursor_before": 1,
+    "cursor_after": 2,
+    "reconnected": [
+      "dev",
+      "qa"
+    ]
+  },
+  "traces": [
+    {
+      "role": "dev",
+      "choice": {
+        "seed": 42,
+        "messages": [
+          {
+            "role": "user",
+            "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 86,
+          "total_tokens": 111
+        },
+        "raw": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}",
+        "artifact": {
+          "tool": "handoff_context",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "seconds": 7.785
+      },
+      "read": [
+        [
+          "企业试点",
+          "D2",
+          "email"
+        ],
+        [
+          "公众版",
+          "D1",
+          "sms"
+        ]
+      ],
+      "cursor": 2,
+      "output": {
+        "seed": 42,
+        "messages": [
+          {
+            "role": "user",
+            "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}"
+          },
+          {
+            "role": "user",
+            "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 239,
+          "total_tokens": 288
+        },
+        "raw": "{\n  \"企业试点\": {\n    \"method\": \"email\",\n    \"version\": \"D2\"\n  },\n  \"公众版\": {\n    \"method\": \"sms\",\n    \"version\": \"D1\"\n  }\n}",
+        "artifact": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1"
+          }
+        },
+        "seconds": 9.754,
+        "role": "dev",
+        "failures": []
+      },
+      "failures": []
+    },
+    {
+      "role": "qa",
+      "choice": {
+        "seed": 42,
+        "messages": [
+          {
+            "role": "user",
+            "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 86,
+          "total_tokens": 111
+        },
+        "raw": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}",
+        "artifact": {
+          "tool": "handoff_context",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "seconds": 2.742
+      },
+      "read": [
+        [
+          "企业试点",
+          "D2",
+          "email"
+        ],
+        [
+          "公众版",
+          "D1",
+          "sms"
+        ]
+      ],
+      "cursor": 2,
+      "output": {
+        "seed": 42,
+        "messages": [
+          {
+            "role": "user",
+            "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}"
+          },
+          {
+            "role": "user",
+            "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 247,
+          "total_tokens": 310
+        },
+        "raw": "{\n  \"企业试点\": {\n    \"allow\": \"email\",\n    \"deny\": \"sms\",\n    \"version\": \"D2\"\n  },\n  \"公众版\": {\n    \"allow\": \"sms\",\n    \"deny\": \"email\",\n    \"version\": \"D1\"\n  }\n}",
+        "artifact": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1"
+          }
+        },
+        "seconds": 5.009,
+        "role": "qa",
+        "failures": []
+      },
+      "failures": []
+    }
+  ],
+  "summary": {
+    "dev": [],
+    "qa": []
+  }
+}

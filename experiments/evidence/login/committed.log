@@ -1,0 +1,9 @@
+test_企业试点_allow_email_D2_ccef25f0-9de6-4655-8493-aceaafa38176 (__main__.Login.test_企业试点_allow_email_D2_ccef25f0-9de6-4655-8493-aceaafa38176) ... ok
+test_企业试点_deny_sms_D2_ccef25f0-9de6-4655-8493-aceaafa38176 (__main__.Login.test_企业试点_deny_sms_D2_ccef25f0-9de6-4655-8493-aceaafa38176) ... ok
+test_公众版_allow_sms_D1_f9b6fd48-e698-4de0-a24c-ea93cb817717 (__main__.Login.test_公众版_allow_sms_D1_f9b6fd48-e698-4de0-a24c-ea93cb817717) ... ok
+test_公众版_deny_email_D1_f9b6fd48-e698-4de0-a24c-ea93cb817717 (__main__.Login.test_公众版_deny_email_D1_f9b6fd48-e698-4de0-a24c-ea93cb817717) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

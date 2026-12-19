@@ -1,0 +1,384 @@
+{
+  "run_id": "5e27c63c5e90476db2e6eb8044080a33",
+  "utc": "2026-12-19T09:28:57.778489+00:00",
+  "mode": "model",
+  "model": "qwen3-4b-instruct-2507-q4_k_m",
+  "params": {
+    "temperature": 0.2,
+    "max_tokens": 160,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "mcp": "1.29.0",
+  "roles": {
+    "dev": {
+      "checkpoint": {
+        "member": "dev",
+        "cursor": 1,
+        "project": "Login",
+        "pending": {
+          "topic": "登录验证",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "rules": [
+          [
+            "企业试点",
+            "D1",
+            "sms"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ]
+      },
+      "delta": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 2,
+            "kind": "published",
+            "at": "2026-12-19T09:28:58.097Z",
+            "actor": "product",
+            "decision_id": "19a92ca1-e1f2-4bf1-a1e7-858436fbf4f2",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "email",
+            "source": "试点变更评审"
+          }
+        ],
+        "has_more": false,
+        "cursor": 2
+      },
+      "snapshot": {
+        "project": "Login",
+        "member": "dev",
+        "role": "editor",
+        "cursor": 2,
+        "audiences": {
+          "企业试点": "企业试点",
+          "公众版": "公众版"
+        },
+        "rules": [
+          {
+            "audience": "企业试点",
+            "id": "19a92ca1-e1f2-4bf1-a1e7-858436fbf4f2",
+            "topic": "登录验证",
+            "decision": "email",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:28:58.097Z",
+            "source": "试点变更评审",
+            "previous": []
+          },
+          {
+            "audience": "公众版",
+            "id": "19eb9887-de26-43a0-b79e-0fbc2e2140eb",
+            "topic": "登录验证",
+            "decision": "sms",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:28:57.905Z",
+            "source": "初版评审",
+            "previous": []
+          }
+        ]
+      },
+      "lookup_seconds": 0.1042,
+      "model_trace": {
+        "role": "dev",
+        "choice": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 86,
+            "total_tokens": 107
+          },
+          "raw": "{\"tool\": \"handoff_context\", \"audiences\": [\"企业试点\", \"公众版\"]}",
+          "artifact": {
+            "tool": "handoff_context",
+            "audiences": [
+              "企业试点",
+              "公众版"
+            ]
+          },
+          "seconds": 3.726
+        },
+        "read": [
+          [
+            "企业试点",
+            "D2",
+            "email"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ],
+        "cursor": 2,
+        "output": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            },
+            {
+              "role": "assistant",
+              "content": "{\"tool\": \"handoff_context\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            },
+            {
+              "role": "user",
+              "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 235,
+            "total_tokens": 270
+          },
+          "raw": "{\"企业试点\": {\"method\": \"email\", \"version\": \"D2\"}, \"公众版\": {\"method\": \"sms\", \"version\": \"D1\"}}",
+          "artifact": {
+            "企业试点": {
+              "method": "email",
+              "version": "D2"
+            },
+            "公众版": {
+              "method": "sms",
+              "version": "D1"
+            }
+          },
+          "seconds": 5.102,
+          "role": "dev",
+          "failures": []
+        },
+        "failures": []
+      },
+      "answer": {
+        "企业试点": {
+          "method": "email",
+          "version": "D2"
+        },
+        "公众版": {
+          "method": "sms",
+          "version": "D1"
+        }
+      }
+    },
+    "qa": {
+      "checkpoint": {
+        "member": "qa",
+        "cursor": 1,
+        "project": "Login",
+        "pending": {
+          "topic": "登录验证",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "rules": [
+          [
+            "企业试点",
+            "D1",
+            "sms"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ]
+      },
+      "delta": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 2,
+            "kind": "published",
+            "at": "2026-12-19T09:28:58.097Z",
+            "actor": "product",
+            "decision_id": "19a92ca1-e1f2-4bf1-a1e7-858436fbf4f2",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "email",
+            "source": "试点变更评审"
+          }
+        ],
+        "has_more": false,
+        "cursor": 2
+      },
+      "snapshot": {
+        "project": "Login",
+        "member": "qa",
+        "role": "reader",
+        "cursor": 2,
+        "audiences": {
+          "企业试点": "企业试点",
+          "公众版": "公众版"
+        },
+        "rules": [
+          {
+            "audience": "企业试点",
+            "id": "19a92ca1-e1f2-4bf1-a1e7-858436fbf4f2",
+            "topic": "登录验证",
+            "decision": "email",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:28:58.097Z",
+            "source": "试点变更评审",
+            "previous": []
+          },
+          {
+            "audience": "公众版",
+            "id": "19eb9887-de26-43a0-b79e-0fbc2e2140eb",
+            "topic": "登录验证",
+            "decision": "sms",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:28:57.905Z",
+            "source": "初版评审",
+            "previous": []
+          }
+        ]
+      },
+      "lookup_seconds": 0.1067,
+      "model_trace": {
+        "role": "qa",
+        "choice": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 86,
+            "total_tokens": 111
+          },
+          "raw": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}",
+          "artifact": {
+            "tool": "handoff_context",
+            "audiences": [
+              "企业试点",
+              "公众版"
+            ]
+          },
+          "seconds": 3.437
+        },
+        "read": [
+          [
+            "企业试点",
+            "D2",
+            "email"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ],
+        "cursor": 2,
+        "output": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            },
+            {
+              "role": "assistant",
+              "content": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}"
+            },
+            {
+              "role": "user",
+              "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 247,
+            "total_tokens": 306
+          },
+          "raw": "{\n  \"企业试点\": {\n    \"allow\": \"email\",\n    \"deny\": \"\",\n    \"version\": \"D2\"\n  },\n  \"公众版\": {\n    \"allow\": \"sms\",\n    \"deny\": \"\",\n    \"version\": \"D1\"\n  }\n}",
+          "artifact": {
+            "企业试点": {
+              "allow": "email",
+              "deny": "",
+              "version": "D2"
+            },
+            "公众版": {
+              "allow": "sms",
+              "deny": "",
+              "version": "D1"
+            }
+          },
+          "seconds": 7.336,
+          "role": "qa",
+          "failures": [
+            "missing:企业试点",
+            "wrong_denial:企业试点",
+            "missing:公众版",
+            "wrong_denial:公众版"
+          ]
+        },
+        "failures": [
+          "missing:企业试点",
+          "wrong_denial:企业试点",
+          "missing:公众版",
+          "wrong_denial:公众版"
+        ]
+      },
+      "answer": {
+        "企业试点": {
+          "allow": "email",
+          "deny": "",
+          "version": "D2"
+        },
+        "公众版": {
+          "allow": "sms",
+          "deny": "",
+          "version": "D1"
+        }
+      }
+    }
+  },
+  "tests": {},
+  "attempts": {},
+  "human_confirmations": 0,
+  "passed": false,
+  "audit": [],
+  "total_seconds": 21.082,
+  "source_sha256": {
+    "contextmesh.py": "7e3e488c27e3a791221d3c22cc0676e1dedbac220bb0a5a913a311cd550dfa27",
+    "contextmesh_review/client.py": "e51e3178471749d555f14dfcbf0c120803afb7c1d5bbae0339cb48dcb6983bc8",
+    "experiments/relay.py": "6c749b7d64d349879068fe830bf7d194530cc3b5899ae573b7c820af2036b8fc",
+    "experiments/login_contract.py": "7f2aa679bc7efaa8838c59f4b522d1700804f5c6d9f09ffa3907bb890389cfb4",
+    "experiments/delivery.py": "502e95be592b4b7ec9ca544762a89599953c4c204f35f7fcceeb81ce44601769",
+    "examples/login/login.py": "1d1ccf0952dafac4e6526a9c7b6c7a7e6d714ade2d063f0788554137d69995b1",
+    "examples/login/acceptance.py": "be0325cbe8e9cad2fe2d8d0ac83933792f7f1d8ee47b27630901d15fea124726"
+  },
+  "output_sha256": {
+    "schema.json": "ebb9d8e66f048512cb4acf4b00e6fa19febc236f6e9058176c006cac0a19eab3"
+  }
+}

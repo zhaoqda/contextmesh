@@ -1,0 +1,243 @@
+{
+  "mode": "scripted",
+  "model": null,
+  "params": null,
+  "checks": {
+    "versions": {
+      "8ea3c632-0512-4e69-b041-c737476dfbb2": "D1",
+      "516bd07e-e46a-4cac-8638-36add1214477": "D2"
+    },
+    "conflict": {
+      "code": "version_conflict",
+      "topic": "登录验证",
+      "current_heads": [
+        {
+          "audience": "企业试点",
+          "current_id": "516bd07e-e46a-4cac-8638-36add1214477",
+          "author": "product"
+        },
+        {
+          "audience": "公众版",
+          "current_id": "8ea3c632-0512-4e69-b041-c737476dfbb2",
+          "author": "product"
+        }
+      ],
+      "unexpected_ids": [
+        "516bd07e-e46a-4cac-8638-36add1214477"
+      ],
+      "unused_replaces": []
+    },
+    "cursor_before": 1,
+    "cursor_after": 2,
+    "reconnected": [
+      "dev",
+      "qa"
+    ]
+  },
+  "summary": {
+    "isolated": {
+      "pairs": 1,
+      "completed_pairs": 0,
+      "roles": 2,
+      "passed_roles": 0,
+      "stale_roles": 2,
+      "missing_roles": 0,
+      "public_errors": 0,
+      "tokens": null,
+      "seconds": 0
+    },
+    "history": {
+      "pairs": 1,
+      "completed_pairs": 1,
+      "roles": 2,
+      "passed_roles": 2,
+      "stale_roles": 0,
+      "missing_roles": 0,
+      "public_errors": 0,
+      "tokens": null,
+      "seconds": 0
+    },
+    "current": {
+      "pairs": 1,
+      "completed_pairs": 1,
+      "roles": 2,
+      "passed_roles": 2,
+      "stale_roles": 0,
+      "missing_roles": 0,
+      "public_errors": 0,
+      "tokens": null,
+      "seconds": 0
+    }
+  },
+  "trials": [
+    {
+      "arm": "isolated",
+      "round": 1,
+      "outputs": [
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D1\", \"sms\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "method": "sms",
+              "version": "D1"
+            },
+            "公众版": {
+              "method": "sms",
+              "version": "D1"
+            }
+          },
+          "role": "dev",
+          "failures": [
+            "wrong_rule:企业试点",
+            "stale"
+          ]
+        },
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D1\", \"sms\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "allow": "sms",
+              "deny": "email",
+              "version": "D1"
+            },
+            "公众版": {
+              "allow": "sms",
+              "deny": "email",
+              "version": "D1"
+            }
+          },
+          "role": "qa",
+          "failures": [
+            "wrong_rule:企业试点",
+            "stale",
+            "wrong_denial:企业试点"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "history",
+      "round": 1,
+      "outputs": [
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D1\", \"sms\"], [\"公众版\", \"D1\", \"sms\"], [\"企业试点\", \"D2\", \"email\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "method": "email",
+              "version": "D2"
+            },
+            "公众版": {
+              "method": "sms",
+              "version": "D1"
+            }
+          },
+          "role": "dev",
+          "failures": []
+        },
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D1\", \"sms\"], [\"公众版\", \"D1\", \"sms\"], [\"企业试点\", \"D2\", \"email\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "allow": "email",
+              "deny": "sms",
+              "version": "D2"
+            },
+            "公众版": {
+              "allow": "sms",
+              "deny": "email",
+              "version": "D1"
+            }
+          },
+          "role": "qa",
+          "failures": []
+        }
+      ]
+    },
+    {
+      "arm": "current",
+      "round": 1,
+      "outputs": [
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "method": "email",
+              "version": "D2"
+            },
+            "公众版": {
+              "method": "sms",
+              "version": "D1"
+            }
+          },
+          "role": "dev",
+          "failures": []
+        },
+        {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": null,
+          "seconds": 0,
+          "artifact": {
+            "企业试点": {
+              "allow": "email",
+              "deny": "sms",
+              "version": "D2"
+            },
+            "公众版": {
+              "allow": "sms",
+              "deny": "email",
+              "version": "D1"
+            }
+          },
+          "role": "qa",
+          "failures": []
+        }
+      ]
+    }
+  ]
+}

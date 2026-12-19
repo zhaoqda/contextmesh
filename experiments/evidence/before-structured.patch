@@ -1,0 +1,101 @@
+--- a/experiments/relay.py
++++ b/experiments/relay.py
+@@ -112,24 +112,9 @@
+     return failures
+
+
+-def object_schema(properties):
+-    return {"type": "object", "properties": properties, "required": list(properties),
+-            "additionalProperties": False}
+-
+-
+-def schema(role, groups):
+-    method = {"type": "string", "enum": ["sms", "email"]}
+-    fields = {"method": method} if role == "dev" else {"allow": method, "deny": method}
+-    fields["version"] = {"type": "string", "enum": ["D1", "D2"]}
+-    return object_schema({g: object_schema(fields) for g in groups})
+-
+-
+-async def generate(client, model, messages, seed, *, output_schema=None):
++async def generate(client, model, messages, seed):
+     payload = PARAMS | {"model": model, "seed": seed, "messages": messages}
+     log = {"seed": seed, "messages": messages, "usage": None}
+-    if output_schema is not None:
+-        payload["response_format"] = {"type": "json_object", "schema": output_schema}
+-        log["response_format"] = payload["response_format"]
+     started = time.monotonic()
+     try:
+         response = await client.post("/v1/chat/completions", json=payload)
+@@ -144,12 +129,10 @@
+     return log
+
+
+-async def attempt(client, model, role, records, seed, history=(), *, structured=False):
++async def attempt(client, model, role, records, seed, history=()):
+     messages = [*history, {"role": "user", "content": prompt(role, records)}]
+     if model:
+-        # The two alternatives are public. Neither branch discloses which one applies to a given audience.
+-        fmt = schema(role, QUERY["audiences"]) if structured else None
+-        log = await generate(client, model, messages, seed, output_schema=fmt)
++        log = await generate(client, model, messages, seed)
+     else:
+         log = {"seed": seed, "messages": messages, "usage": None, "seconds": 0,
+                "artifact": scripted(role, records)}
+@@ -157,7 +140,7 @@
+     return log
+
+
+-async def live_role(mcp, state, versions, client, model, *, structured=False):
++async def live_role(mcp, state, versions, client, model):
+     """One bounded read-only tool choice, then one artifact. No access to the other role."""
+     role = state["member"]
+     task = "开发登录配置" if role == "dev" else "测试登录方式"
+@@ -177,7 +160,7 @@
+                       include_history=False)
+     records = rows(snap, versions)
+     history = [*choice["messages"], {"role": "assistant", "content": choice["raw"]}]
+-    output = await attempt(client, model, role, records, 42, history, structured=structured)
++    output = await attempt(client, model, role, records, 42, history)
+     failures = output["failures"].copy()
+     if set(action["audiences"]) != set(QUERY["audiences"]):
+         failures.append("incomplete_read")
+--- a/experiments/delivery.py
++++ b/experiments/delivery.py
+@@ -116,7 +116,7 @@
+                 "identity or cursor changed")
+         records = rows(snap, versions)
+         if model:
+-            trace = await live_role(mcp, checkpoint, versions, client, model, structured=log["structured"])
++            trace = await live_role(mcp, checkpoint, versions, client, model)
+             info["model_trace"] = trace
+             require(trace.get("read") == records and trace["cursor"] == snap["cursor"],
+                     "missing scope or changed snapshot")
+@@ -215,14 +215,12 @@
+     require(len(log["releases"]) == 1, "unexpected final release count")
+
+
+-async def run(out, model=None, port=8080, *, structured=False):
+-    if structured and not model:
+-        raise ValueError("structured output requires a model")
++async def run(out, model=None, port=8080):
+     out = Path(out).resolve()
+     out.mkdir(parents=True, exist_ok=False)
+     started = time.monotonic()
+     log = {"run_id": uuid4().hex, "utc": datetime.now(timezone.utc).isoformat(),
+-           "structured": structured, "mode": "model" if model else "scripted", "model": model, "params": PARAMS if model else None,
++           "mode": "model" if model else "scripted", "model": model, "params": PARAMS if model else None,
+            "python": platform.python_version(), "sqlite": sqlite3.sqlite_version, "mcp": version("mcp"),
+            "roles": {}, "tests": {}, "attempts": {}, "human_confirmations": 0, "passed": False}
+     save(out / "schema.json", Application.model_json_schema())
+@@ -251,10 +249,6 @@
+     parser.add_argument("--out", type=Path, required=True)
+     parser.add_argument("--model")
+     parser.add_argument("--port", type=int, default=8080)
+-    parser.add_argument("--structured", action="store_true",
+-                        help="Constrain final role answers to the login JSON schema. Requires a compatible model.")
+     args = parser.parse_args()
+-    if args.structured and not args.model:
+-        parser.error("--structured requires --model")
+-    report = asyncio.run(run(args.out, args.model, args.port, structured=args.structured))
++    report = asyncio.run(run(args.out, args.model, args.port))
+     print(report["run_id"], report["mode"], "PASS")

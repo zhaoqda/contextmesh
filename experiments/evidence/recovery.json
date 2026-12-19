@@ -1,0 +1,524 @@
+{
+  "run_id": "e52ab4fc25e84d70844c1a7bea0f03b9",
+  "events": [
+    {
+      "point": "start",
+      "seconds": 0.9304,
+      "name": "server",
+      "pid": 1741,
+      "state": {
+        "url": "http://127.0.0.1:59991/mcp"
+      }
+    },
+    {
+      "point": "start",
+      "seconds": 1.4315,
+      "name": "dev",
+      "pid": 1742,
+      "state": {
+        "role": "dev",
+        "cursor": 1,
+        "pending": null
+      }
+    },
+    {
+      "point": "start",
+      "seconds": 1.445,
+      "name": "qa",
+      "pid": 1743,
+      "state": {
+        "role": "qa",
+        "cursor": 1,
+        "pending": null
+      }
+    },
+    {
+      "point": "kill_before_read",
+      "seconds": 1.4467,
+      "name": "dev",
+      "pid": 1742,
+      "exit": -9
+    },
+    {
+      "point": "start",
+      "seconds": 4.9993,
+      "name": "dev",
+      "pid": 1747,
+      "state": {
+        "role": "dev",
+        "cursor": 1,
+        "pending": null
+      }
+    },
+    {
+      "point": "read",
+      "seconds": 5.2171,
+      "dev": {
+        "saved": 1,
+        "read": 52,
+        "pages": [
+          50,
+          1
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52",
+            "method": "email"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "method": "sms"
+          }
+        }
+      },
+      "qa": {
+        "saved": 1,
+        "read": 52,
+        "pages": [
+          50,
+          1
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52",
+            "allow": "email",
+            "deny": "sms"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "allow": "sms",
+            "deny": "email"
+          }
+        }
+      }
+    },
+    {
+      "point": "kill_after_read",
+      "seconds": 5.2199,
+      "name": "qa",
+      "pid": 1743,
+      "exit": -9
+    },
+    {
+      "point": "start",
+      "seconds": 5.851,
+      "name": "qa",
+      "pid": 1769,
+      "state": {
+        "role": "qa",
+        "cursor": 1,
+        "pending": null
+      }
+    },
+    {
+      "point": "read",
+      "seconds": 6.0601,
+      "dev": {
+        "saved": 1,
+        "read": 52,
+        "pages": [
+          50,
+          1
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52",
+            "method": "email"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "method": "sms"
+          }
+        }
+      },
+      "qa": {
+        "saved": 1,
+        "read": 52,
+        "pages": [
+          50,
+          1
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "7a4bbf33-1ad6-437b-9535-e4bf4441b33b",
+            "version": "D52",
+            "allow": "email",
+            "deny": "sms"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "allow": "sms",
+            "deny": "email"
+          }
+        }
+      }
+    },
+    {
+      "point": "before_write",
+      "seconds": 6.0671,
+      "staged": "e52ab4fc25e84d70844c1a7bea0f03b9-old",
+      "cursor": 1
+    },
+    {
+      "point": "kill_before_write",
+      "seconds": 6.0698,
+      "name": "dev",
+      "pid": 1747,
+      "exit": -9
+    },
+    {
+      "point": "start",
+      "seconds": 7.1934,
+      "name": "dev",
+      "pid": 1771,
+      "state": {
+        "role": "dev",
+        "cursor": 1,
+        "pending": "e52ab4fc25e84d70844c1a7bea0f03b9-old"
+      }
+    },
+    {
+      "point": "reject_stale",
+      "seconds": 7.246,
+      "response": {
+        "error": {
+          "code": "version_conflict",
+          "current": {
+            "企业试点": {
+              "audience": "企业试点",
+              "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+              "version": "D53",
+              "method": "sms"
+            }
+          }
+        }
+      },
+      "cursor": 1,
+      "id": "e52ab4fc25e84d70844c1a7bea0f03b9-old"
+    },
+    {
+      "point": "read",
+      "seconds": 7.4966,
+      "dev": {
+        "saved": 1,
+        "read": 53,
+        "pages": [
+          50,
+          2
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53",
+            "method": "sms"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "method": "sms"
+          }
+        }
+      },
+      "qa": {
+        "saved": 1,
+        "read": 53,
+        "pages": [
+          50,
+          2
+        ],
+        "refs": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53",
+            "allow": "sms",
+            "deny": "email"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "allow": "sms",
+            "deny": "email"
+          }
+        }
+      }
+    },
+    {
+      "point": "before_write",
+      "seconds": 7.4993,
+      "staged": "e52ab4fc25e84d70844c1a7bea0f03b9-new",
+      "cursor": 1
+    },
+    {
+      "point": "timeout",
+      "seconds": 8.5051,
+      "timeout": 408,
+      "cursor": 1,
+      "id": "e52ab4fc25e84d70844c1a7bea0f03b9-new"
+    },
+    {
+      "point": "kill_after_commit",
+      "seconds": 8.5139,
+      "name": "server",
+      "pid": 1741,
+      "exit": -9
+    },
+    {
+      "point": "restart_client",
+      "seconds": 8.5174,
+      "name": "dev",
+      "pid": 1771,
+      "exit": -9
+    },
+    {
+      "point": "restart_client",
+      "seconds": 8.5196,
+      "name": "qa",
+      "pid": 1769,
+      "exit": -9
+    },
+    {
+      "point": "start",
+      "seconds": 9.1744,
+      "name": "server",
+      "pid": 1774,
+      "state": {
+        "url": "http://127.0.0.1:35585/mcp"
+      }
+    },
+    {
+      "point": "old_credential",
+      "seconds": 9.1908,
+      "status": 401
+    },
+    {
+      "point": "start",
+      "seconds": 9.9511,
+      "name": "qa",
+      "pid": 1776,
+      "state": {
+        "role": "qa",
+        "cursor": 1,
+        "pending": null
+      }
+    },
+    {
+      "point": "start",
+      "seconds": 10.1425,
+      "name": "dev",
+      "pid": 1775,
+      "state": {
+        "role": "dev",
+        "cursor": 1,
+        "pending": "e52ab4fc25e84d70844c1a7bea0f03b9-new"
+      }
+    },
+    {
+      "point": "retry",
+      "seconds": 10.4171,
+      "response": {
+        "code": "applied",
+        "versions": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "release": 1,
+        "replayed": true
+      },
+      "cursor": 53,
+      "id": "e52ab4fc25e84d70844c1a7bea0f03b9-new"
+    },
+    {
+      "point": "read",
+      "seconds": 10.4746,
+      "dev": {
+        "saved": 53,
+        "read": 53,
+        "pages": [],
+        "refs": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53",
+            "method": "sms"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "method": "sms"
+          }
+        }
+      },
+      "qa": {
+        "saved": 53,
+        "read": 53,
+        "pages": [],
+        "refs": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1"
+          }
+        },
+        "artifact": {
+          "企业试点": {
+            "decision_id": "1c0d15f6-007e-4fa0-9c49-1dfb608706f0",
+            "version": "D53",
+            "allow": "sms",
+            "deny": "email"
+          },
+          "公众版": {
+            "decision_id": "adea77f3-4c74-4a8e-9e14-69aaffe2099d",
+            "version": "D1",
+            "allow": "sms",
+            "deny": "email"
+          }
+        }
+      }
+    },
+    {
+      "point": "cleanup",
+      "seconds": 10.4778,
+      "name": "server",
+      "pid": 1774,
+      "exit": -9
+    },
+    {
+      "point": "cleanup",
+      "seconds": 10.4836,
+      "name": "dev",
+      "pid": 1775,
+      "exit": -9
+    },
+    {
+      "point": "cleanup",
+      "seconds": 10.4875,
+      "name": "qa",
+      "pid": 1776,
+      "exit": -9
+    }
+  ],
+  "passed": true,
+  "audit": [
+    {
+      "seq": 1,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "e52ab4fc25e84d70844c1a7bea0f03b9-old",
+      "fingerprint": "e05c251053dca596e3ecac319b39f352aef7c6c98bd3e607786eb5f9893a99ba",
+      "result": "{\"code\": \"version_conflict\", \"current\": {\"企业试点\": {\"audience\": \"企业试点\", \"decision_id\": \"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\", \"version\": \"D53\", \"method\": \"sms\"}}}",
+      "at": "2026-12-19T09:15:52.401Z"
+    },
+    {
+      "seq": 2,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "e52ab4fc25e84d70844c1a7bea0f03b9-new",
+      "fingerprint": "2b5b6fc6f59a3665678204f5f3b824de1d5a75a0f8d51826b74547b76e0b6105",
+      "result": "{\"code\": \"applied\", \"versions\": {\"企业试点\": {\"decision_id\": \"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\", \"version\": \"D53\"}, \"公众版\": {\"decision_id\": \"adea77f3-4c74-4a8e-9e14-69aaffe2099d\", \"version\": \"D1\"}}, \"release\": 1}",
+      "at": "2026-12-19T09:15:52.677Z"
+    },
+    {
+      "seq": 3,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "e52ab4fc25e84d70844c1a7bea0f03b9-new",
+      "fingerprint": "2b5b6fc6f59a3665678204f5f3b824de1d5a75a0f8d51826b74547b76e0b6105",
+      "result": "{\"code\": \"applied\", \"versions\": {\"企业试点\": {\"decision_id\": \"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\", \"version\": \"D53\"}, \"公众版\": {\"decision_id\": \"adea77f3-4c74-4a8e-9e14-69aaffe2099d\", \"version\": \"D1\"}}, \"release\": 1, \"replayed\": true}",
+      "at": "2026-12-19T09:15:55.509Z"
+    }
+  ],
+  "releases": [
+    {
+      "seq": 1,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "e52ab4fc25e84d70844c1a7bea0f03b9-new",
+      "payload": "{\"dev\":{\"企业试点\":{\"decision_id\":\"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\",\"method\":\"sms\",\"version\":\"D53\"},\"公众版\":{\"decision_id\":\"adea77f3-4c74-4a8e-9e14-69aaffe2099d\",\"method\":\"sms\",\"version\":\"D1\"}},\"expected_versions\":{\"企业试点\":{\"decision_id\":\"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\",\"version\":\"D53\"},\"公众版\":{\"decision_id\":\"adea77f3-4c74-4a8e-9e14-69aaffe2099d\",\"version\":\"D1\"}},\"project\":\"Login\",\"qa\":{\"企业试点\":{\"allow\":\"sms\",\"decision_id\":\"1c0d15f6-007e-4fa0-9c49-1dfb608706f0\",\"deny\":\"email\",\"version\":\"D53\"},\"公众版\":{\"allow\":\"sms\",\"decision_id\":\"adea77f3-4c74-4a8e-9e14-69aaffe2099d\",\"deny\":\"email\",\"version\":\"D1\"}}}"
+    }
+  ]
+}

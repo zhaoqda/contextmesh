@@ -16,6 +16,18 @@ Alice 把企业试点的登录方式从短信改为邮箱。Bob 接到一份旧�
 
 ![ContextMesh 离线报告，左侧筛选清单，右侧对照修订和来源](docs/review.png)
 
+[项目进展](docs/ContextMesh-progress.md) · [退款、权限和灰度交接实验](experiments/BUSINESS.md) · [登录对照与故障恢复](experiments/TRIALS.md) · [WorkBuddy 双会话试用](integrations/workbuddy/TRY.md) · [登录验收与冲突测试](experiments/DELIVERY.md)
+
+在源码根目录运行 `python -m experiments.workbuddy --sdk-check --out sdk.json` 可用两个独立的 Python MCP 会话做本地预检。接入 WorkBuddy 时，请按试用说明分别配置开发和测试会话。运行 `python -m experiments.score_trials --upgrade` 可离线复核三款模型在相同任务上的表现。
+
+要逐项查看两款本地模型的回答，可在源码根目录生成一份离线报告。命令重算存档中的结果，不会请求模型。
+
+```sh
+python -m experiments.business_report experiments/evidence/business/oss20b.jsonl experiments/evidence/business/qwen4.jsonl --fields experiments/evidence/business/fields.jsonl --out business.html
+```
+
+在源码根目录安装依赖后，运行 `python -m experiments.delivery --out login-run` 可在临时库中演示四条登录路径、两种故意误改和过期申请拦截。请使用新的输出目录。默认使用脚本，真实模型模式另见实验说明。
+
 ## 先试一份清单
 
 Python 3.10+，在虚拟环境中运行。已装 uv 的用户也可以直接执行第一条命令。
@@ -36,7 +48,7 @@ python -m venv .venv
 
 ## 把对话中的决定交给同事
 
-在源码目录安装并激活虚拟环境。第一次预览可离线运行。
+在源码目录安装并激活虚拟环境。第一次预览可离线运行。摘录、主题、人群和来源中出现常见的密钥赋值、Bearer 凭据或私钥标记时，提取流程会提前停止。此检查可能漏判或误判，提交前请人工删除敏感信息。
 
 ```sh
 contextmesh capture contextmesh_review/discussion.txt
@@ -122,7 +134,7 @@ contextmesh review acceptance.md --topic 登录验证 --json
 | recall_context | 按自然语言问题召回当前生效的决定，支持人群限定和相关性排序。 |
 | publish_context | 发布确认的主题、结论、来源和明确的人群；替代时携带各目标人群的现行 ID 数组，只更新指定人群。与现行版本不符时拒绝覆盖。 |
 | search_context | 按子串和可选的人群过滤当前决定。每页最多 50 个决定。active_audiences 列出该决定仍生效的全部人群，audiences 记录发布时范围。 |
-| handoff_context | 给定人群和可选主题，返回规范人群、当前规则、各人群至多五个前序版本和同一快照下的变更游标。 |
+| handoff_context | 给定人群和可选主题，返回规范人群、当前规则、各人群至多五个前序版本和同一快照下的变更游标。传入 `include_history=false` 可跳过历史查询，返回空的 `previous` 数组。 |
 | context_changes | 从 after 游标开始，每页按顺序读取最多 50 条发布、撤回事件。 |
 | check_reference | 按旧 ID 和人群判定当前、待复核、人群不符、无当前规则或未知引用。 |
 | review_checklist | 一次核对 1–100 条引用，按输入顺序返回每项结果、三类计数，以及按 ID 去重的现行决定和来源。 |

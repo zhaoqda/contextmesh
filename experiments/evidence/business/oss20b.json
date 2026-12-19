@@ -1,0 +1,253 @@
+{
+  "mode": "local",
+  "params": {
+    "model": "gpt-oss-20b-mxfp4",
+    "max_tokens": 512,
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    },
+    "reasoning_effort": "low"
+  },
+  "served": [
+    "gpt-oss-20b-mxfp4"
+  ],
+  "plan_sha256": "3d49f13f33a0814f5101532ee6954d39f2a075513a4b30362e0070fbd5567d30",
+  "arms": {
+    "note": {
+      "tasks": 12,
+      "scored": 12,
+      "infrastructure_errors": {},
+      "first": 0,
+      "final": 0,
+      "reworks": 19,
+      "stale": 4,
+      "roles_first": {
+        "dev": 5,
+        "qa": 0
+      },
+      "first_role_errors": {
+        "fields": 10,
+        "stale": 6,
+        "version": 7,
+        "behavior": 7
+      },
+      "calls": 43,
+      "median_model_seconds": 39.04,
+      "total_model_seconds": 469.12,
+      "prompt_tokens": 11130,
+      "completion_tokens": 3733
+    },
+    "current": {
+      "tasks": 12,
+      "scored": 12,
+      "infrastructure_errors": {},
+      "first": 2,
+      "final": 3,
+      "reworks": 10,
+      "stale": 0,
+      "roles_first": {
+        "dev": 12,
+        "qa": 2
+      },
+      "first_role_errors": {
+        "fields": 5,
+        "behavior": 5
+      },
+      "calls": 34,
+      "median_model_seconds": 30.66,
+      "total_model_seconds": 380.4,
+      "prompt_tokens": 8490,
+      "completion_tokens": 2922
+    }
+  },
+  "by_domain": {
+    "refund": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 0,
+        "final": 0,
+        "reworks": 7,
+        "stale": 2,
+        "roles_first": {
+          "dev": 1,
+          "qa": 0
+        },
+        "first_role_errors": {
+          "fields": 4,
+          "stale": 3,
+          "version": 3,
+          "behavior": 2
+        },
+        "calls": 15,
+        "median_model_seconds": 39.2,
+        "total_model_seconds": 147.75,
+        "prompt_tokens": 3862,
+        "completion_tokens": 1156
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 0,
+        "final": 1,
+        "reworks": 4,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 0
+        },
+        "first_role_errors": {
+          "fields": 3,
+          "behavior": 1
+        },
+        "calls": 12,
+        "median_model_seconds": 28.94,
+        "total_model_seconds": 130.49,
+        "prompt_tokens": 2998,
+        "completion_tokens": 1029
+      }
+    },
+    "access": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 0,
+        "final": 0,
+        "reworks": 6,
+        "stale": 1,
+        "roles_first": {
+          "dev": 2,
+          "qa": 0
+        },
+        "first_role_errors": {
+          "stale": 2,
+          "version": 3,
+          "behavior": 3,
+          "fields": 2
+        },
+        "calls": 14,
+        "median_model_seconds": 41.74,
+        "total_model_seconds": 173.04,
+        "prompt_tokens": 3676,
+        "completion_tokens": 1422
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 1,
+        "final": 1,
+        "reworks": 3,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 1
+        },
+        "first_role_errors": {
+          "behavior": 3
+        },
+        "calls": 11,
+        "median_model_seconds": 33.8,
+        "total_model_seconds": 130.94,
+        "prompt_tokens": 2781,
+        "completion_tokens": 1043
+      }
+    },
+    "rollout": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 0,
+        "final": 0,
+        "reworks": 6,
+        "stale": 1,
+        "roles_first": {
+          "dev": 2,
+          "qa": 0
+        },
+        "first_role_errors": {
+          "fields": 4,
+          "behavior": 2,
+          "stale": 1,
+          "version": 1
+        },
+        "calls": 14,
+        "median_model_seconds": 37.59,
+        "total_model_seconds": 148.33,
+        "prompt_tokens": 3592,
+        "completion_tokens": 1155
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 1,
+        "final": 1,
+        "reworks": 3,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 1
+        },
+        "first_role_errors": {
+          "fields": 2,
+          "behavior": 1
+        },
+        "calls": 11,
+        "median_model_seconds": 31.31,
+        "total_model_seconds": 118.97,
+        "prompt_tokens": 2711,
+        "completion_tokens": 850
+      }
+    }
+  },
+  "pairs": {
+    "first": {
+      "both": [],
+      "current_only": [
+        "access-split",
+        "rollout-merge"
+      ],
+      "note_only": [],
+      "neither": [
+        "refund-single",
+        "access-single",
+        "rollout-single",
+        "refund-split",
+        "rollout-split",
+        "refund-rollback",
+        "access-rollback",
+        "rollout-rollback",
+        "refund-merge",
+        "access-merge"
+      ],
+      "incomplete": []
+    },
+    "final": {
+      "both": [],
+      "current_only": [
+        "access-split",
+        "refund-merge",
+        "rollout-merge"
+      ],
+      "note_only": [],
+      "neither": [
+        "refund-single",
+        "access-single",
+        "rollout-single",
+        "refund-split",
+        "rollout-split",
+        "refund-rollback",
+        "access-rollback",
+        "rollout-rollback",
+        "access-merge"
+      ],
+      "incomplete": []
+    }
+  }
+}

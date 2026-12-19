@@ -1,0 +1,352 @@
+{
+  "qwen2.5-1.5b-instruct-q4_k_m": {
+    "total": {
+      "tasks": 24,
+      "first_pass": 0,
+      "accepted": 0,
+      "stale": 12,
+      "reworked_roles": 45,
+      "lookups": 0,
+      "infrastructure_error": 0,
+      "roles_passed_first": 3,
+      "invalid_shape_first": 30,
+      "first_errors": {
+        "method": 15,
+        "stale": 15,
+        "version": 11,
+        "fields": 30
+      },
+      "calls": 93,
+      "prompt_tokens": 15761,
+      "completion_tokens": 7284,
+      "total_seconds": 307.49,
+      "median_seconds": 11.88
+    },
+    "arms": {
+      "snapshot": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 3,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 4,
+        "first_errors": {
+          "method": 4,
+          "stale": 4,
+          "version": 4,
+          "fields": 4
+        },
+        "calls": 16,
+        "prompt_tokens": 2446,
+        "completion_tokens": 990,
+        "total_seconds": 43.45,
+        "median_seconds": 10.91
+      },
+      "note": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 3,
+        "reworked_roles": 6,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 2,
+        "invalid_shape_first": 1,
+        "first_errors": {
+          "method": 5,
+          "stale": 5,
+          "version": 4,
+          "fields": 1
+        },
+        "calls": 14,
+        "prompt_tokens": 2139,
+        "completion_tokens": 908,
+        "total_seconds": 41.3,
+        "median_seconds": 10.16
+      },
+      "history": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 2,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 6,
+        "first_errors": {
+          "method": 2,
+          "stale": 2,
+          "version": 2,
+          "fields": 6
+        },
+        "calls": 16,
+        "prompt_tokens": 2896,
+        "completion_tokens": 1560,
+        "total_seconds": 63.23,
+        "median_seconds": 16.39
+      },
+      "labeled": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 1,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 7,
+        "first_errors": {
+          "fields": 7,
+          "method": 1,
+          "stale": 1,
+          "version": 1
+        },
+        "calls": 16,
+        "prompt_tokens": 3157,
+        "completion_tokens": 1763,
+        "total_seconds": 69.31,
+        "median_seconds": 17.83
+      },
+      "current": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 2,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 6,
+        "first_errors": {
+          "fields": 6,
+          "method": 2,
+          "stale": 2
+        },
+        "calls": 16,
+        "prompt_tokens": 2592,
+        "completion_tokens": 1120,
+        "total_seconds": 48.3,
+        "median_seconds": 12.6
+      },
+      "optional": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 1,
+        "reworked_roles": 7,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 1,
+        "invalid_shape_first": 6,
+        "first_errors": {
+          "fields": 6,
+          "method": 1,
+          "stale": 1
+        },
+        "calls": 15,
+        "prompt_tokens": 2531,
+        "completion_tokens": 943,
+        "total_seconds": 41.9,
+        "median_seconds": 10.96
+      }
+    },
+    "diagnostic": {
+      "note": {
+        "before": {
+          "both_correct": 0,
+          "role_correct": 2,
+          "shape_errors": 1
+        },
+        "after": {
+          "both_correct": 0,
+          "role_correct": 1,
+          "shape_errors": 0
+        }
+      },
+      "current": {
+        "before": {
+          "both_correct": 0,
+          "role_correct": 0,
+          "shape_errors": 6
+        },
+        "after": {
+          "both_correct": 0,
+          "role_correct": 4,
+          "shape_errors": 0
+        }
+      }
+    }
+  },
+  "qwen2.5-0.5b-instruct-q4_k_m": {
+    "total": {
+      "tasks": 24,
+      "first_pass": 0,
+      "accepted": 0,
+      "stale": 0,
+      "reworked_roles": 45,
+      "lookups": 3,
+      "infrastructure_error": 0,
+      "roles_passed_first": 0,
+      "invalid_shape_first": 48,
+      "first_errors": {
+        "scope": 40,
+        "fields": 8
+      },
+      "calls": 96,
+      "prompt_tokens": 14348,
+      "completion_tokens": 3180,
+      "total_seconds": 83.83,
+      "median_seconds": 3.11
+    },
+    "arms": {
+      "snapshot": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "scope": 7,
+          "fields": 1
+        },
+        "calls": 16,
+        "prompt_tokens": 2172,
+        "completion_tokens": 486,
+        "total_seconds": 13.62,
+        "median_seconds": 3.1
+      },
+      "note": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "scope": 5,
+          "fields": 3
+        },
+        "calls": 16,
+        "prompt_tokens": 2417,
+        "completion_tokens": 835,
+        "total_seconds": 18.41,
+        "median_seconds": 4.3
+      },
+      "history": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "fields": 2,
+          "scope": 6
+        },
+        "calls": 16,
+        "prompt_tokens": 2407,
+        "completion_tokens": 567,
+        "total_seconds": 14.49,
+        "median_seconds": 3.49
+      },
+      "labeled": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "scope": 6,
+          "fields": 2
+        },
+        "calls": 16,
+        "prompt_tokens": 2589,
+        "completion_tokens": 646,
+        "total_seconds": 15.91,
+        "median_seconds": 4.16
+      },
+      "current": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 8,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "scope": 8
+        },
+        "calls": 16,
+        "prompt_tokens": 2276,
+        "completion_tokens": 464,
+        "total_seconds": 12.29,
+        "median_seconds": 3.04
+      },
+      "optional": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 5,
+        "lookups": 3,
+        "infrastructure_error": 0,
+        "roles_passed_first": 0,
+        "invalid_shape_first": 8,
+        "first_errors": {
+          "scope": 8
+        },
+        "calls": 16,
+        "prompt_tokens": 2487,
+        "completion_tokens": 182,
+        "total_seconds": 9.1,
+        "median_seconds": 2.1
+      }
+    },
+    "diagnostic": {
+      "note": {
+        "before": {
+          "both_correct": 0,
+          "role_correct": 0,
+          "shape_errors": 8
+        },
+        "after": {
+          "both_correct": 0,
+          "role_correct": 0,
+          "shape_errors": 0
+        }
+      },
+      "current": {
+        "before": {
+          "both_correct": 0,
+          "role_correct": 0,
+          "shape_errors": 8
+        },
+        "after": {
+          "both_correct": 0,
+          "role_correct": 4,
+          "shape_errors": 0
+        }
+      }
+    }
+  }
+}

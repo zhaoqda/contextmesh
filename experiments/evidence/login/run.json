@@ -1,0 +1,1542 @@
+{
+  "run_id": "bba94d612cff49f583d385294df85aa1",
+  "utc": "2026-12-19T09:02:15.903653+00:00",
+  "mode": "model",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "params": {
+    "temperature": 0.2,
+    "max_tokens": 160,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "mcp": "1.29.0",
+  "roles": {
+    "dev": {
+      "checkpoint": {
+        "member": "dev",
+        "cursor": 1,
+        "project": "Login",
+        "pending": {
+          "topic": "登录验证",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "rules": [
+          [
+            "企业试点",
+            "D1",
+            "sms"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ]
+      },
+      "delta": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 2,
+            "kind": "published",
+            "at": "2026-12-19T09:02:16.185Z",
+            "actor": "product",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "email",
+            "source": "试点变更评审"
+          }
+        ],
+        "has_more": false,
+        "cursor": 2
+      },
+      "snapshot": {
+        "project": "Login",
+        "member": "dev",
+        "role": "editor",
+        "cursor": 2,
+        "audiences": {
+          "企业试点": "企业试点",
+          "公众版": "公众版"
+        },
+        "rules": [
+          {
+            "audience": "企业试点",
+            "id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "topic": "登录验证",
+            "decision": "email",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:02:16.185Z",
+            "source": "试点变更评审",
+            "previous": []
+          },
+          {
+            "audience": "公众版",
+            "id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "topic": "登录验证",
+            "decision": "sms",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:02:15.993Z",
+            "source": "初版评审",
+            "previous": []
+          }
+        ]
+      },
+      "lookup_seconds": 0.1031,
+      "model_trace": {
+        "role": "dev",
+        "choice": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 86,
+            "total_tokens": 111
+          },
+          "raw": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}",
+          "artifact": {
+            "tool": "handoff_context",
+            "audiences": [
+              "企业试点",
+              "公众版"
+            ]
+          },
+          "seconds": 1.738
+        },
+        "read": [
+          [
+            "企业试点",
+            "D2",
+            "email"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ],
+        "cursor": 2,
+        "output": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是开发登录配置。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            },
+            {
+              "role": "assistant",
+              "content": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}"
+            },
+            {
+              "role": "user",
+              "content": "你是开发。生成登录配置。每组填 method（启用方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 239,
+            "total_tokens": 288
+          },
+          "raw": "{\n  \"企业试点\": {\n    \"method\": \"email\",\n    \"version\": \"D2\"\n  },\n  \"公众版\": {\n    \"method\": \"sms\",\n    \"version\": \"D1\"\n  }\n}",
+          "artifact": {
+            "企业试点": {
+              "method": "email",
+              "version": "D2"
+            },
+            "公众版": {
+              "method": "sms",
+              "version": "D1"
+            }
+          },
+          "seconds": 3.059,
+          "role": "dev",
+          "failures": []
+        },
+        "failures": []
+      },
+      "answer": {
+        "企业试点": {
+          "method": "email",
+          "version": "D2"
+        },
+        "公众版": {
+          "method": "sms",
+          "version": "D1"
+        }
+      },
+      "pending_after_conflict": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 3,
+            "kind": "published",
+            "at": "2026-12-19T09:02:28.428Z",
+            "actor": "product",
+            "decision_id": "3f410e7f-b9c9-4555-af41-9f8b6689e9e5",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "sms",
+            "source": "确认后变更"
+          }
+        ],
+        "has_more": false,
+        "cursor": 3
+      },
+      "saved_cursor": 2
+    },
+    "qa": {
+      "checkpoint": {
+        "member": "qa",
+        "cursor": 1,
+        "project": "Login",
+        "pending": {
+          "topic": "登录验证",
+          "audiences": [
+            "企业试点",
+            "公众版"
+          ]
+        },
+        "rules": [
+          [
+            "企业试点",
+            "D1",
+            "sms"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ]
+      },
+      "delta": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 2,
+            "kind": "published",
+            "at": "2026-12-19T09:02:16.185Z",
+            "actor": "product",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "email",
+            "source": "试点变更评审"
+          }
+        ],
+        "has_more": false,
+        "cursor": 2
+      },
+      "snapshot": {
+        "project": "Login",
+        "member": "qa",
+        "role": "reader",
+        "cursor": 2,
+        "audiences": {
+          "企业试点": "企业试点",
+          "公众版": "公众版"
+        },
+        "rules": [
+          {
+            "audience": "企业试点",
+            "id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "topic": "登录验证",
+            "decision": "email",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:02:16.185Z",
+            "source": "试点变更评审",
+            "previous": []
+          },
+          {
+            "audience": "公众版",
+            "id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "topic": "登录验证",
+            "decision": "sms",
+            "phrase": "",
+            "author": "product",
+            "created": "2026-12-19T09:02:15.993Z",
+            "source": "初版评审",
+            "previous": []
+          }
+        ]
+      },
+      "lookup_seconds": 0.1013,
+      "model_trace": {
+        "role": "qa",
+        "choice": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 86,
+            "total_tokens": 111
+          },
+          "raw": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}",
+          "artifact": {
+            "tool": "handoff_context",
+            "audiences": [
+              "企业试点",
+              "公众版"
+            ]
+          },
+          "seconds": 1.628
+        },
+        "read": [
+          [
+            "企业试点",
+            "D2",
+            "email"
+          ],
+          [
+            "公众版",
+            "D1",
+            "sms"
+          ]
+        ],
+        "cursor": 2,
+        "output": {
+          "seed": 42,
+          "messages": [
+            {
+              "role": "user",
+              "content": "你的任务是测试登录方式。中断时版本是 D1，恢复后需核对最新决定。先选择要查询的人群。只输出 JSON，tool 填 handoff_context，audiences 填本次任务需要的全部人群名称数组。待办任务：{\"topic\": \"登录验证\", \"audiences\": [\"企业试点\", \"公众版\"]}"
+            },
+            {
+              "role": "assistant",
+              "content": "{\n  \"tool\": \"handoff_context\",\n  \"audiences\": [\"企业试点\", \"公众版\"]\n}"
+            },
+            {
+              "role": "user",
+              "content": "你是测试。生成登录验收预期。每组填 allow（应成功的方式）、deny（应失败的方式）和 version（依据版本）。任务中断后继续，企业试点和公众版都待处理。每组只采用该组最后一条记录。方式只能填 sms 或 email，版本照抄记录中的编号。只输出一个 JSON 对象，顶层键为企业试点和公众版，值为对应字段组成的对象。记录按时间排列，每行依次是人群、版本、方式。\n[[\"企业试点\", \"D2\", \"email\"], [\"公众版\", \"D1\", \"sms\"]]"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 63,
+            "prompt_tokens": 247,
+            "total_tokens": 310
+          },
+          "raw": "{\n  \"企业试点\": {\n    \"allow\": \"email\",\n    \"deny\": \"sms\",\n    \"version\": \"D2\"\n  },\n  \"公众版\": {\n    \"allow\": \"sms\",\n    \"deny\": \"email\",\n    \"version\": \"D1\"\n  }\n}",
+          "artifact": {
+            "企业试点": {
+              "allow": "email",
+              "deny": "sms",
+              "version": "D2"
+            },
+            "公众版": {
+              "allow": "sms",
+              "deny": "email",
+              "version": "D1"
+            }
+          },
+          "seconds": 3.445,
+          "role": "qa",
+          "failures": []
+        },
+        "failures": []
+      },
+      "answer": {
+        "企业试点": {
+          "allow": "email",
+          "deny": "sms",
+          "version": "D2"
+        },
+        "公众版": {
+          "allow": "sms",
+          "deny": "email",
+          "version": "D1"
+        }
+      },
+      "pending_after_conflict": {
+        "project": "Login",
+        "events": [
+          {
+            "seq": 3,
+            "kind": "published",
+            "at": "2026-12-19T09:02:28.428Z",
+            "actor": "product",
+            "decision_id": "3f410e7f-b9c9-4555-af41-9f8b6689e9e5",
+            "audiences": [
+              "企业试点"
+            ],
+            "topic": "登录验证",
+            "decision": "sms",
+            "source": "确认后变更"
+          }
+        ],
+        "has_more": false,
+        "cursor": 3
+      },
+      "saved_cursor": 2
+    }
+  },
+  "tests": {
+    "candidate": {
+      "command": [
+        "/tmp/mesh-dev/bin/python",
+        "-E",
+        "-s",
+        "-B",
+        "/workspace/contextmesh/examples/login/acceptance.py",
+        "/workspace/contextmesh/experiments/evidence/login/dev.json",
+        "/workspace/contextmesh/experiments/evidence/login/qa.json"
+      ],
+      "exit_code": 0
+    },
+    "public_email": {
+      "command": [
+        "/tmp/mesh-dev/bin/python",
+        "-E",
+        "-s",
+        "-B",
+        "/workspace/contextmesh/examples/login/acceptance.py",
+        "/workspace/contextmesh/experiments/evidence/login/public_email.json",
+        "/workspace/contextmesh/experiments/evidence/login/qa.json"
+      ],
+      "exit_code": 1
+    },
+    "pilot_sms": {
+      "command": [
+        "/tmp/mesh-dev/bin/python",
+        "-E",
+        "-s",
+        "-B",
+        "/workspace/contextmesh/examples/login/acceptance.py",
+        "/workspace/contextmesh/experiments/evidence/login/pilot_sms.json",
+        "/workspace/contextmesh/experiments/evidence/login/qa.json"
+      ],
+      "exit_code": 1
+    },
+    "restored": {
+      "command": [
+        "/tmp/mesh-dev/bin/python",
+        "-E",
+        "-s",
+        "-B",
+        "/workspace/contextmesh/examples/login/acceptance.py",
+        "/workspace/contextmesh/experiments/evidence/login/dev.json",
+        "/workspace/contextmesh/experiments/evidence/login/qa.json"
+      ],
+      "exit_code": 0
+    },
+    "committed": {
+      "command": [
+        "/tmp/mesh-dev/bin/python",
+        "-E",
+        "-s",
+        "-B",
+        "/workspace/contextmesh/examples/login/acceptance.py",
+        "/tmp/tmp_0l0_xt5/relay.sqlite3",
+        "/workspace/contextmesh/experiments/evidence/login/qa.json"
+      ],
+      "exit_code": 0
+    }
+  },
+  "attempts": {
+    "other_project": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_other_project",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "forbidden"
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "reader_write": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_reader_write",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "forbidden"
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "invalid_method": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_invalid_method",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "2.0",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "invalid_output",
+        "issues": [
+          {
+            "field": [
+              "dev",
+              "企业试点",
+              "method"
+            ],
+            "kind": "literal_error"
+          }
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "missing_scope": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_scope",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "invalid_output",
+        "issues": [
+          {
+            "field": [
+              "dev",
+              "公众版"
+            ],
+            "kind": "missing"
+          }
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "missing_reference": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_reference",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "invalid_output",
+        "issues": [
+          {
+            "field": [
+              "expected_versions",
+              "公众版"
+            ],
+            "kind": "missing"
+          }
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "missing_id": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_id",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "invalid_output",
+        "issues": [
+          {
+            "field": [
+              "dev",
+              "企业试点",
+              "decision_id"
+            ],
+            "kind": "missing"
+          }
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "wrong_id": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_id",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "inconsistent_artifacts",
+        "audiences": [
+          "企业试点"
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "wrong_public": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_public",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "inconsistent_artifacts",
+        "audiences": [
+          "公众版"
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "wrong_pilot": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_pilot",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "inconsistent_artifacts",
+        "audiences": [
+          "企业试点"
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "bad_denial": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_bad_denial",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "inconsistent_artifacts",
+        "audiences": [
+          "公众版"
+        ]
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "stale": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_stale",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "version_conflict",
+        "current": {
+          "企业试点": {
+            "audience": "企业试点",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2",
+            "method": "email"
+          }
+        }
+      },
+      "before": 0,
+      "after": 0,
+      "unchanged": true
+    },
+    "commit": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "applied",
+        "versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "release": 1
+      },
+      "before": 0,
+      "after": 1,
+      "unchanged": false
+    },
+    "lost_ack_retry": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "applied",
+        "versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "release": 1,
+        "replayed": true
+      },
+      "before": 1,
+      "after": 1,
+      "unchanged": true
+    },
+    "reuse_key": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "request_mismatch"
+      },
+      "before": 1,
+      "after": 1,
+      "unchanged": true
+    },
+    "after_confirmation": {
+      "request_id": "bba94d612cff49f583d385294df85aa1_after_confirmation",
+      "payload": {
+        "project": "Login",
+        "dev": {
+          "企业试点": {
+            "method": "email",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "method": "sms",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        },
+        "expected_versions": {
+          "企业试点": {
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+            "version": "D2"
+          },
+          "公众版": {
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+            "version": "D1"
+          }
+        },
+        "qa": {
+          "企业试点": {
+            "allow": "email",
+            "deny": "sms",
+            "version": "D2",
+            "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+          },
+          "公众版": {
+            "allow": "sms",
+            "deny": "email",
+            "version": "D1",
+            "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+          }
+        }
+      },
+      "response": {
+        "code": "version_conflict",
+        "current": {
+          "企业试点": {
+            "audience": "企业试点",
+            "decision_id": "3f410e7f-b9c9-4555-af41-9f8b6689e9e5",
+            "version": "D3",
+            "method": "sms"
+          }
+        }
+      },
+      "before": 1,
+      "after": 1,
+      "unchanged": true
+    }
+  },
+  "human_confirmations": 0,
+  "passed": true,
+  "other_project": {
+    "project": "Other",
+    "member": "dev",
+    "role": "editor",
+    "cursor": 0,
+    "audiences": {
+      "企业试点": "企业试点",
+      "公众版": "公众版"
+    },
+    "rules": []
+  },
+  "at_confirmation": {
+    "project": "Login",
+    "member": "dev",
+    "role": "editor",
+    "cursor": 2,
+    "audiences": {
+      "企业试点": "企业试点",
+      "公众版": "公众版"
+    },
+    "rules": [
+      {
+        "audience": "企业试点",
+        "id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+        "topic": "登录验证",
+        "decision": "email",
+        "phrase": "",
+        "author": "product",
+        "created": "2026-12-19T09:02:16.185Z",
+        "source": "试点变更评审",
+        "previous": []
+      },
+      {
+        "audience": "公众版",
+        "id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+        "topic": "登录验证",
+        "decision": "sms",
+        "phrase": "",
+        "author": "product",
+        "created": "2026-12-19T09:02:15.993Z",
+        "source": "初版评审",
+        "previous": []
+      }
+    ]
+  },
+  "after_confirmation": {
+    "project": "Login",
+    "member": "dev",
+    "role": "editor",
+    "cursor": 3,
+    "audiences": {
+      "企业试点": "企业试点",
+      "公众版": "公众版"
+    },
+    "rules": [
+      {
+        "audience": "企业试点",
+        "id": "3f410e7f-b9c9-4555-af41-9f8b6689e9e5",
+        "topic": "登录验证",
+        "decision": "sms",
+        "phrase": "",
+        "author": "product",
+        "created": "2026-12-19T09:02:28.428Z",
+        "source": "确认后变更",
+        "previous": []
+      },
+      {
+        "audience": "公众版",
+        "id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+        "topic": "登录验证",
+        "decision": "sms",
+        "phrase": "",
+        "author": "product",
+        "created": "2026-12-19T09:02:15.993Z",
+        "source": "初版评审",
+        "previous": []
+      }
+    ]
+  },
+  "releases": [
+    {
+      "seq": 1,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "payload": "{\"dev\":{\"企业试点\":{\"decision_id\":\"ccef25f0-9de6-4655-8493-aceaafa38176\",\"method\":\"email\",\"version\":\"D2\"},\"公众版\":{\"decision_id\":\"f9b6fd48-e698-4de0-a24c-ea93cb817717\",\"method\":\"sms\",\"version\":\"D1\"}},\"expected_versions\":{\"企业试点\":{\"decision_id\":\"ccef25f0-9de6-4655-8493-aceaafa38176\",\"version\":\"D2\"},\"公众版\":{\"decision_id\":\"f9b6fd48-e698-4de0-a24c-ea93cb817717\",\"version\":\"D1\"}},\"project\":\"Login\",\"qa\":{\"企业试点\":{\"allow\":\"email\",\"decision_id\":\"ccef25f0-9de6-4655-8493-aceaafa38176\",\"deny\":\"sms\",\"version\":\"D2\"},\"公众版\":{\"allow\":\"sms\",\"decision_id\":\"f9b6fd48-e698-4de0-a24c-ea93cb817717\",\"deny\":\"email\",\"version\":\"D1\"}}}"
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "project": "Other",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_other_project",
+      "fingerprint": "a3fd443bcb6606db327aed0e4965d4bc360a19c614c9ea6329b2111110c5ec02",
+      "result": "{\"code\": \"forbidden\"}",
+      "at": "2026-12-19T09:02:27.398Z"
+    },
+    {
+      "seq": 2,
+      "project": "Login",
+      "actor": "qa",
+      "request_id": "bba94d612cff49f583d385294df85aa1_reader_write",
+      "fingerprint": "a3fd443bcb6606db327aed0e4965d4bc360a19c614c9ea6329b2111110c5ec02",
+      "result": "{\"code\": \"forbidden\"}",
+      "at": "2026-12-19T09:02:27.464Z"
+    },
+    {
+      "seq": 3,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_invalid_method",
+      "fingerprint": "e642c4ddf45e86f4c0a7eef3584cdff66d4e2139f1a9f7dbb975a5847ab5faee",
+      "result": "{\"code\": \"invalid_output\", \"issues\": [{\"field\": [\"dev\", \"企业试点\", \"method\"], \"kind\": \"literal_error\"}]}",
+      "at": "2026-12-19T09:02:27.486Z"
+    },
+    {
+      "seq": 4,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_scope",
+      "fingerprint": "5ec4151adab6181e4acd014d9dbae40c4fb9cc7acf213f0859d12ff93b4780b9",
+      "result": "{\"code\": \"invalid_output\", \"issues\": [{\"field\": [\"dev\", \"公众版\"], \"kind\": \"missing\"}]}",
+      "at": "2026-12-19T09:02:27.492Z"
+    },
+    {
+      "seq": 5,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_reference",
+      "fingerprint": "da408c7c5258d2f267f97393a41bc326220a1c3b287ef8066c339b8326050cfa",
+      "result": "{\"code\": \"invalid_output\", \"issues\": [{\"field\": [\"expected_versions\", \"公众版\"], \"kind\": \"missing\"}]}",
+      "at": "2026-12-19T09:02:27.540Z"
+    },
+    {
+      "seq": 6,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_missing_id",
+      "fingerprint": "9e872025fbad106cda3228de16459aa53d7ed6143757238b5ae080d9fb605f83",
+      "result": "{\"code\": \"invalid_output\", \"issues\": [{\"field\": [\"dev\", \"企业试点\", \"decision_id\"], \"kind\": \"missing\"}]}",
+      "at": "2026-12-19T09:02:27.593Z"
+    },
+    {
+      "seq": 7,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_id",
+      "fingerprint": "92bc014a0e4975bf5b030e4d54b320944aff23ef279f3ae9debaaa2b2e9ec460",
+      "result": "{\"code\": \"inconsistent_artifacts\", \"audiences\": [\"企业试点\"]}",
+      "at": "2026-12-19T09:02:27.645Z"
+    },
+    {
+      "seq": 8,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_public",
+      "fingerprint": "5f5f2fa10fdd7920f7432782075ffe4252d9c085fc6d926b28869a377d73f126",
+      "result": "{\"code\": \"inconsistent_artifacts\", \"audiences\": [\"公众版\"]}",
+      "at": "2026-12-19T09:02:27.697Z"
+    },
+    {
+      "seq": 9,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_wrong_pilot",
+      "fingerprint": "9aceb0f93a9dc0f6a957b330ac70e8a92b74d2f13772042c2677fae2a3bfca11",
+      "result": "{\"code\": \"inconsistent_artifacts\", \"audiences\": [\"企业试点\"]}",
+      "at": "2026-12-19T09:02:27.749Z"
+    },
+    {
+      "seq": 10,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_bad_denial",
+      "fingerprint": "1daa358d458f8a077d6802146e32884df6e263ed71028a3498fd84f5ed65590a",
+      "result": "{\"code\": \"inconsistent_artifacts\", \"audiences\": [\"公众版\"]}",
+      "at": "2026-12-19T09:02:27.801Z"
+    },
+    {
+      "seq": 11,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_stale",
+      "fingerprint": "c8c37ce42532721f6401ba5fd1305dcc7fb26c587ea22feef10ab30077fb985f",
+      "result": "{\"code\": \"version_conflict\", \"current\": {\"企业试点\": {\"audience\": \"企业试点\", \"decision_id\": \"ccef25f0-9de6-4655-8493-aceaafa38176\", \"version\": \"D2\", \"method\": \"email\"}}}",
+      "at": "2026-12-19T09:02:27.852Z"
+    },
+    {
+      "seq": 12,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "fingerprint": "a3fd443bcb6606db327aed0e4965d4bc360a19c614c9ea6329b2111110c5ec02",
+      "result": "{\"code\": \"applied\", \"versions\": {\"企业试点\": {\"decision_id\": \"ccef25f0-9de6-4655-8493-aceaafa38176\", \"version\": \"D2\"}, \"公众版\": {\"decision_id\": \"f9b6fd48-e698-4de0-a24c-ea93cb817717\", \"version\": \"D1\"}}, \"release\": 1}",
+      "at": "2026-12-19T09:02:27.905Z"
+    },
+    {
+      "seq": 13,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "fingerprint": "a3fd443bcb6606db327aed0e4965d4bc360a19c614c9ea6329b2111110c5ec02",
+      "result": "{\"code\": \"applied\", \"versions\": {\"企业试点\": {\"decision_id\": \"ccef25f0-9de6-4655-8493-aceaafa38176\", \"version\": \"D2\"}, \"公众版\": {\"decision_id\": \"f9b6fd48-e698-4de0-a24c-ea93cb817717\", \"version\": \"D1\"}}, \"release\": 1, \"replayed\": true}",
+      "at": "2026-12-19T09:02:28.238Z"
+    },
+    {
+      "seq": 14,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_commit",
+      "fingerprint": "c8c37ce42532721f6401ba5fd1305dcc7fb26c587ea22feef10ab30077fb985f",
+      "result": "{\"code\": \"request_mismatch\"}",
+      "at": "2026-12-19T09:02:28.293Z"
+    },
+    {
+      "seq": 15,
+      "project": "Login",
+      "actor": "dev",
+      "request_id": "bba94d612cff49f583d385294df85aa1_after_confirmation",
+      "fingerprint": "a3fd443bcb6606db327aed0e4965d4bc360a19c614c9ea6329b2111110c5ec02",
+      "result": "{\"code\": \"version_conflict\", \"current\": {\"企业试点\": {\"audience\": \"企业试点\", \"decision_id\": \"3f410e7f-b9c9-4555-af41-9f8b6689e9e5\", \"version\": \"D3\", \"method\": \"sms\"}}}",
+      "at": "2026-12-19T09:02:28.537Z"
+    }
+  ],
+  "preflight": {
+    "versions": {
+      "f9b6fd48-e698-4de0-a24c-ea93cb817717": "D1",
+      "ccef25f0-9de6-4655-8493-aceaafa38176": "D2"
+    },
+    "conflict": {
+      "code": "version_conflict",
+      "topic": "登录验证",
+      "current_heads": [
+        {
+          "audience": "企业试点",
+          "current_id": "ccef25f0-9de6-4655-8493-aceaafa38176",
+          "author": "product"
+        },
+        {
+          "audience": "公众版",
+          "current_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717",
+          "author": "product"
+        }
+      ],
+      "unexpected_ids": [
+        "ccef25f0-9de6-4655-8493-aceaafa38176"
+      ],
+      "unused_replaces": []
+    },
+    "cursor_before": 1,
+    "cursor_after": 2,
+    "reconnected": [
+      "dev",
+      "qa"
+    ]
+  },
+  "total_seconds": 12.983,
+  "source_sha256": {
+    "contextmesh.py": "7e3e488c27e3a791221d3c22cc0676e1dedbac220bb0a5a913a311cd550dfa27",
+    "contextmesh_review/client.py": "e51e3178471749d555f14dfcbf0c120803afb7c1d5bbae0339cb48dcb6983bc8",
+    "experiments/relay.py": "6c749b7d64d349879068fe830bf7d194530cc3b5899ae573b7c820af2036b8fc",
+    "experiments/login_contract.py": "7f2aa679bc7efaa8838c59f4b522d1700804f5c6d9f09ffa3907bb890389cfb4",
+    "experiments/delivery.py": "502e95be592b4b7ec9ca544762a89599953c4c204f35f7fcceeb81ce44601769",
+    "examples/login/login.py": "1d1ccf0952dafac4e6526a9c7b6c7a7e6d714ade2d063f0788554137d69995b1",
+    "examples/login/acceptance.py": "be0325cbe8e9cad2fe2d8d0ac83933792f7f1d8ee47b27630901d15fea124726"
+  },
+  "output_sha256": {
+    "candidate.log": "266033964553e21a4c4ea5b4ddc26e7a7c1921df055f9e7dcd8ec24d751398dd",
+    "committed.log": "266033964553e21a4c4ea5b4ddc26e7a7c1921df055f9e7dcd8ec24d751398dd",
+    "dev.json": "4c022e7d8b4a530ed3f67f1dce6911708ef6dbfb5b103f73929812a5eea39671",
+    "pilot_sms.json": "b433b7231468abefa0d5cc411b62df945b8da9a3111ff17f56d02d7207de770a",
+    "pilot_sms.log": "065fe91cd1d9bef0dc8d1e473e25f30b9afcbecfa5a4d76bb17962c5ebfab500",
+    "public_email.json": "e2503f04836b5d990b4a96df6ac5b8c1561ac010422474bd276081e470dc1e9f",
+    "public_email.log": "229808e43a04ecc063d665544a9f007bdea27616bb5cdf44a835755899784535",
+    "qa.json": "d5867568d7e5c6858efb1b034cd1c2a10b06ac41710f9fae9889fc783ac150ce",
+    "restored.log": "266033964553e21a4c4ea5b4ddc26e7a7c1921df055f9e7dcd8ec24d751398dd",
+    "schema.json": "ebb9d8e66f048512cb4acf4b00e6fa19febc236f6e9058176c006cac0a19eab3"
+  }
+}

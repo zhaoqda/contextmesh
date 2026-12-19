@@ -19,13 +19,14 @@ from .review import LABELS, UNSPECIFIED, parse_checklist, review
 
 
 @contextmanager
-def running(db):
+def running(db, *, register_tools=None):
     from contextmesh import build_app
 
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         url = f"http://127.0.0.1:{sock.getsockname()[1]}/mcp"
-        server = uvicorn.Server(uvicorn.Config(build_app(db), log_level="error"))
+        app = build_app(db, register_tools=register_tools)
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error"))
         thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
         thread.start()
         try:

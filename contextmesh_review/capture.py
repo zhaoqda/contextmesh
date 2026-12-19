@@ -18,6 +18,18 @@ HEADER = re.compile(r"^(?:#{1,6}\s*|主题[：:]\s*|关于)([^，。？！：:]{
 CANCEL = re.compile(r"撤销|作废|暂缓|取消决定|先别发布|改天再定|先不定|撤回|推翻|暂停执行|先不执行|取消刚才|收回刚才|先不算|作罢|暂不生效|不算数")
 PRIVATE = re.compile(r"不共享|保密|不要分享|不要共享|别共享|别发给|不要发给|私下|不对外|仅内部讨论|不要发布")
 SEPARATOR = re.compile(r"[，,；;。]")
+CREDENTIAL = re.compile(
+    r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|"
+    r"Bearer[ \t]+[A-Za-z0-9._~+/=-]{8,}|"
+    r"(?:sk-|github_pat_|gh[pousr]_)[A-Za-z0-9_-]{16,}|"
+    r"(?:api[_ -]?key|access[_ -]?token|contextmesh_(?:token|chat_key)|password|密钥|密码)"
+    r"""["']?\s*[:=：]\s*["']?[^\s"']{6,}""", re.IGNORECASE,
+)
+
+
+def reject_credentials(*fields):
+    if any(CREDENTIAL.search(field) for field in fields):
+        raise ValueError("内容疑似包含凭据。请移除敏感信息后重试。")
 
 
 def extract_conversation(text, topic="", audience="", source="会话"):
@@ -26,6 +38,7 @@ def extract_conversation(text, topic="", audience="", source="会话"):
         raise ValueError("请提供 1–60000 字的会话摘录。")
     if not source.strip() or len(source) > 300:
         raise ValueError("请提供简短的来源名称。")
+    reject_credentials(text, topic, audience, source)
     drafts = []
     unresolved = []
     if PRIVATE.search(text):
@@ -149,6 +162,7 @@ def grounded_selections(text, selections, source, topic="", audience=""):
 async def extract_with_model(text, topic, audience, source):
     if not text.strip() or len(text) > 60000 or PRIVATE.search(text) or not 1 <= len(source.strip()) <= 300:
         raise ValueError("只可发送 1–60000 字、允许共享的摘录。")
+    reject_credentials(text, topic, audience, source)
     endpoint = os.getenv("CONTEXTMESH_CHAT_URL", "")
     model = os.getenv("CONTEXTMESH_CHAT_MODEL", "")
     if not endpoint or not model:

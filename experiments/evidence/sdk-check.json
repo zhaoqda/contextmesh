@@ -1,0 +1,22 @@
+{
+  "id": "fda9e17ccac44e7ba0b446d4fd5de980",
+  "mode": "python-sdk",
+  "client_brand_verified": false,
+  "submissions": [
+    {
+      "role": "dev",
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "role": "qa",
+      "accepted": true,
+      "errors": []
+    }
+  ],
+  "complete": true,
+  "versions": {
+    "企业试点": "d797e514-d8a7-48aa-924d-92f723830a4a",
+    "公众版": "cfb15c48-e972-437f-9e20-f798a4d7b267"
+  }
+}

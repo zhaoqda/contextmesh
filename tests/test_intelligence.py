@@ -23,6 +23,20 @@ Bob：跨省还待确认。"""
 
 
 class TestCapture(unittest.IsolatedAsyncioTestCase):
+    async def test_sensitive_excerpts_are_blocked_before_preview_or_network(self):
+        with patch("httpx.AsyncClient.post") as post:
+            for field, secret in enumerate(["Authorization: Bearer sample-text-only",
+                                            "api_key=sample-secret", "CONTEXTMESH_TOKEN=sample-secret",
+                                            "-----BEGIN PRIVATE KEY-----"]):
+                args = [CHAT, "物流配送", "同城用户", "评审"]
+                args[field] += "\n" + secret
+                with self.assertRaisesRegex(ValueError, "凭据") as error:
+                    extract_conversation(*args)
+                self.assertNotIn(secret, str(error.exception))
+                with self.assertRaisesRegex(ValueError, "凭据"):
+                    await extract_with_model(*args)
+            post.assert_not_called()
+
     def test_superseded_partial_and_private(self):
         result = extract_conversation(CHAT + "\nAlice：最终决定，同城用户改用极速配送。")
         self.assertEqual([d["state"] for d in result["drafts"]], ["superseded", "draft"])

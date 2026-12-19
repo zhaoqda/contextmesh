@@ -183,7 +183,7 @@ def check_editor(db, ctx):
     return member["project"], member["name"]
 
 
-def scoped_rules(db, project, groups, topic):
+def scoped_rules(db, project, groups, topic, *, include_history=True):
     placeholders = ",".join("?" for _ in groups)
     rows = db.execute(f"""SELECT a.audience,d.id,d.topic,d.decision,d.phrase,d.author,d.created,d.source
         FROM active a JOIN decisions d ON d.id=a.id
@@ -191,6 +191,8 @@ def scoped_rules(db, project, groups, topic):
         ORDER BY a.audience,d.topic LIMIT 201""", (project, *groups, topic, topic)).fetchall()
     if len(rows) > 200:
         raise ValueError("Over 200 matching rules. Narrow audiences or specify an exact topic.")
+    if not include_history:
+        return [dict(row, previous=[]) for row in rows]
     rules = []
     for row in rows:
         rule = dict(row)
@@ -251,7 +253,7 @@ def resolve_reference(db, project, reference_id, audience):
             "current": record(db, head) if head else None}
 
 
-def build_app(path, host="127.0.0.1"):
+def build_app(path, host="127.0.0.1", *, register_tools=None):
     has_trigram = initialize(path)
     server = FastMCP("ContextMesh", host=host, stateless_http=True, json_response=True,
                      instructions="Search current decisions before project work. Publish only confirmed shared facts.")
@@ -351,15 +353,17 @@ def build_app(path, host="127.0.0.1"):
 
     @server.tool()
     def handoff_context(audiences: Annotated[list[str], Field(min_length=1, max_length=100)],
-                        ctx: Context, topic: str = "") -> dict[str, Any]:
+                        ctx: Context, topic: str = "", include_history: bool = True) -> dict[str, Any]:
         """Discover current rules and up to five prior versions per audience without IDs.
-        Send audience labels only. Optional exact topic narrows results. Use before drafting or reviewing.
+        Send audience labels only. Optional exact topic narrows results. Set include_history=false for current rules only.
+        Keep history enabled when reviewing older checklists.
         """
         project, name = ctx.request_context.request.state.member
         with closing(connect(path)) as db:
             db.execute("BEGIN")
             mapping = resolve_groups(db, project, [clean(a, 160) for a in audiences])
-            rules = scoped_rules(db, project, sorted(set(mapping.values())), topic.strip())
+            rules = scoped_rules(db, project, sorted(set(mapping.values())), topic.strip(),
+                                 include_history=include_history)
             return {"project": project, "member": name, "role": ctx.request_context.request.state.role,
                     "cursor": latest_cursor(db, project),
                     "audiences": mapping, "rules": rules}
@@ -477,6 +481,8 @@ def build_app(path, host="127.0.0.1"):
                 log_change(db, project, author, "withdrawn", id, affected)
         return {"id": id, "withdrawn": True}
 
+    if register_tools is not None:
+        register_tools(server, path)
     app = server.streamable_http_app()
 
     async def authenticated(scope, receive, send):

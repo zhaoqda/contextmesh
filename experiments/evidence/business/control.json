@@ -1,0 +1,210 @@
+{
+  "mode": "control",
+  "params": {},
+  "served": [],
+  "plan_sha256": "3d49f13f33a0814f5101532ee6954d39f2a075513a4b30362e0070fbd5567d30",
+  "arms": {
+    "note": {
+      "tasks": 12,
+      "scored": 12,
+      "infrastructure_errors": {},
+      "first": 12,
+      "final": 12,
+      "reworks": 0,
+      "stale": 0,
+      "roles_first": {
+        "dev": 12,
+        "qa": 12
+      },
+      "first_role_errors": {},
+      "calls": 24,
+      "median_model_seconds": 0.0,
+      "total_model_seconds": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    "current": {
+      "tasks": 12,
+      "scored": 12,
+      "infrastructure_errors": {},
+      "first": 12,
+      "final": 12,
+      "reworks": 0,
+      "stale": 0,
+      "roles_first": {
+        "dev": 12,
+        "qa": 12
+      },
+      "first_role_errors": {},
+      "calls": 24,
+      "median_model_seconds": 0.0,
+      "total_model_seconds": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null
+    }
+  },
+  "by_domain": {
+    "refund": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      }
+    },
+    "access": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      }
+    },
+    "rollout": {
+      "note": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      "current": {
+        "tasks": 4,
+        "scored": 4,
+        "infrastructure_errors": {},
+        "first": 4,
+        "final": 4,
+        "reworks": 0,
+        "stale": 0,
+        "roles_first": {
+          "dev": 4,
+          "qa": 4
+        },
+        "first_role_errors": {},
+        "calls": 8,
+        "median_model_seconds": 0.0,
+        "total_model_seconds": 0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      }
+    }
+  },
+  "pairs": {
+    "first": {
+      "both": [
+        "refund-single",
+        "access-single",
+        "rollout-single",
+        "refund-split",
+        "access-split",
+        "rollout-split",
+        "refund-rollback",
+        "access-rollback",
+        "rollout-rollback",
+        "refund-merge",
+        "access-merge",
+        "rollout-merge"
+      ],
+      "current_only": [],
+      "note_only": [],
+      "neither": [],
+      "incomplete": []
+    },
+    "final": {
+      "both": [
+        "refund-single",
+        "access-single",
+        "rollout-single",
+        "refund-split",
+        "access-split",
+        "rollout-split",
+        "refund-rollback",
+        "access-rollback",
+        "rollout-rollback",
+        "refund-merge",
+        "access-merge",
+        "rollout-merge"
+      ],
+      "current_only": [],
+      "note_only": [],
+      "neither": [],
+      "incomplete": []
+    }
+  }
+}

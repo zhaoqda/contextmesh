@@ -1,0 +1,14 @@
+{
+  "企业试点": {
+    "allow": "email",
+    "deny": "sms",
+    "version": "D2",
+    "decision_id": "ccef25f0-9de6-4655-8493-aceaafa38176"
+  },
+  "公众版": {
+    "allow": "sms",
+    "deny": "email",
+    "version": "D1",
+    "decision_id": "f9b6fd48-e698-4de0-a24c-ea93cb817717"
+  }
+}

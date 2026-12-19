@@ -1,0 +1,1631 @@
+test_executable_delivery (test_delivery.TestLoginDelivery.test_executable_delivery) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+StreamableHTTP session manager started
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.121 seconds
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:36139/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.226 seconds
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56195/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.264 seconds
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.421 seconds
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:55681/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.261 seconds
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Executing <Task pending name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() running at /workspace/contextmesh/tests/test_delivery.py:22> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.150 seconds
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:41729/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-2' coro=<TestLoginDelivery.test_executable_delivery() done, defined at /workspace/contextmesh/tests/test_delivery.py:19> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.172 seconds
+ok
+test_opt_in_only_and_concurrent_retry (test_delivery.TestLoginDelivery.test_opt_in_only_and_concurrent_retry) ... StreamableHTTP session manager started
+Executing <Task pending name='Task-133' coro=<TestLoginDelivery.test_opt_in_only_and_concurrent_retry() running at /workspace/contextmesh/tests/test_delivery.py:44> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.106 seconds
+HTTP Request: POST http://127.0.0.1:37715/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37715/mcp "HTTP/1.1 202 Accepted"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:37715/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37715/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-133' coro=<TestLoginDelivery.test_opt_in_only_and_concurrent_retry() running at /workspace/contextmesh/tests/test_delivery.py:52> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.266 seconds
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:42627/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: GET http://127.0.0.1:42627/mcp "HTTP/1.1 401 Unauthorized"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-133' coro=<TestLoginDelivery.test_opt_in_only_and_concurrent_retry() done, defined at /workspace/contextmesh/tests/test_delivery.py:38> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.103 seconds
+ok
+test_saved_outputs_match_run (test_delivery.TestLoginDelivery.test_saved_outputs_match_run) ... ok
+test_alias_across_reads_and_writes (test_handoff.TestHandoff.test_alias_across_reads_and_writes) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:49691/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-174' coro=<TestHandoff.test_alias_across_reads_and_writes() done, defined at /workspace/contextmesh/tests/test_handoff.py:122> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.202 seconds
+ok
+test_change_cursor_and_idempotent_withdrawal (test_handoff.TestHandoff.test_change_cursor_and_idempotent_withdrawal) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43203/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-200' coro=<TestHandoff.test_change_cursor_and_idempotent_withdrawal() done, defined at /workspace/contextmesh/tests/test_handoff.py:156> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.141 seconds
+ok
+test_concurrent_revision (test_handoff.TestHandoff.test_concurrent_revision) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:47461/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-229' coro=<TestHandoff.test_concurrent_revision() done, defined at /workspace/contextmesh/tests/test_handoff.py:77> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.161 seconds
+ok
+test_current_only_handoff_preserves_scope_and_cursor (test_handoff.TestHandoff.test_current_only_handoff_preserves_scope_and_cursor) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:55851/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-253' coro=<TestHandoff.test_current_only_handoff_preserves_scope_and_cursor() done, defined at /workspace/contextmesh/tests/test_handoff.py:111> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.194 seconds
+ok
+test_fork_merge_and_retry (test_handoff.TestHandoff.test_fork_merge_and_retry) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50565/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-276' coro=<TestHandoff.test_fork_merge_and_retry() done, defined at /workspace/contextmesh/tests/test_handoff.py:43> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.185 seconds
+ok
+test_handoff_uses_scoped_ancestry_after_merge (test_handoff.TestHandoff.test_handoff_uses_scoped_ancestry_after_merge) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43855/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-303' coro=<TestHandoff.test_handoff_uses_scoped_ancestry_after_merge() done, defined at /workspace/contextmesh/tests/test_handoff.py:98> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.188 seconds
+ok
+test_literal_search_and_active_scopes (test_handoff.TestHandoff.test_literal_search_and_active_scopes) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:43847/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-328' coro=<TestHandoff.test_literal_search_and_active_scopes() done, defined at /workspace/contextmesh/tests/test_handoff.py:253> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.109 seconds
+ok
+test_pagination_at_equal_timestamps (test_handoff.TestHandoff.test_pagination_at_equal_timestamps) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:47013/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-360' coro=<TestHandoff.test_pagination_at_equal_timestamps() done, defined at /workspace/contextmesh/tests/test_handoff.py:231> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.184 seconds
+ok
+test_project_isolation (test_handoff.TestHandoff.test_project_isolation) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 202 Accepted"
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:50645/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-439' coro=<TestHandoff.test_project_isolation() done, defined at /workspace/contextmesh/tests/test_handoff.py:171> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.109 seconds
+ok
+test_reader_cannot_write_even_after_token_rotation (test_handoff.TestHandoff.test_reader_cannot_write_even_after_token_rotation) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:52671/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-471' coro=<TestHandoff.test_reader_cannot_write_even_after_token_rotation() done, defined at /workspace/contextmesh/tests/test_handoff.py:143> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.169 seconds
+ok
+test_restart_recovery (test_handoff.TestHandoff.test_restart_recovery) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:45239/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-498' coro=<TestHandoff.test_restart_recovery() running at /workspace/contextmesh/tests/test_handoff.py:92> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.206 seconds
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:54435/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-498' coro=<TestHandoff.test_restart_recovery() done, defined at /workspace/contextmesh/tests/test_handoff.py:89> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.135 seconds
+ok
+test_review_checklist (test_handoff.TestHandoff.test_review_checklist) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Executing <Task pending name='mcp.client.streamable_http.StreamableHTTPTransport.post_writer.<locals>.handle_request_async' coro=<TaskHandle._run_coro() running at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_core/_tasks.py:275> wait_for=<Future pending cb=[Task.task_wakeup()] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:448> cb=[TaskGroup._spawn.<locals>.task_done() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:836] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:899> took 0.151 seconds
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:58319/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-530' coro=<TestHandoff.test_review_checklist() done, defined at /workspace/contextmesh/tests/test_handoff.py:212> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.143 seconds
+ok
+test_revoke (test_handoff.TestHandoff.test_revoke) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+HTTP Request: GET http://127.0.0.1:52163/mcp "HTTP/1.1 401 Unauthorized"
+Executing <Task pending name='Task-556' coro=<TestHandoff.test_revoke() running at /workspace/contextmesh/tests/test_handoff.py:210> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 1.355 seconds
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:52163/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-556' coro=<TestHandoff.test_revoke() done, defined at /workspace/contextmesh/tests/test_handoff.py:204> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.180 seconds
+ok
+test_structured_merge_conflict (test_handoff.TestHandoff.test_structured_merge_conflict) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:53569/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-576' coro=<TestHandoff.test_structured_merge_conflict() done, defined at /workspace/contextmesh/tests/test_handoff.py:61> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.112 seconds
+ok
+test_withdraw (test_handoff.TestHandoff.test_withdraw) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45463/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-601' coro=<TestHandoff.test_withdraw() done, defined at /workspace/contextmesh/tests/test_handoff.py:191> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.115 seconds
+ok
+test_fresh_database_without_trigram (test_handoff.TestStorage.test_fresh_database_without_trigram) ... ok
+test_upgrade_existing_history_and_search_index (test_handoff.TestStorage.test_upgrade_existing_history_and_search_index) ... ok
+test_wal_reader_keeps_snapshot_during_write (test_handoff.TestStorage.test_wal_reader_keeps_snapshot_during_write) ... ok
+test_cli_preview_cancel_and_confirm (test_intelligence.TestCapture.test_cli_preview_cancel_and_confirm) ... StreamableHTTP session manager started
+Executing <Task pending name='Task-627' coro=<TestCapture.test_cli_preview_cancel_and_confirm() running at /workspace/contextmesh/tests/test_intelligence.py:78> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.502 seconds
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Executing <Task pending name='Task-627' coro=<TestCapture.test_cli_preview_cancel_and_confirm() running at /workspace/contextmesh/tests/test_intelligence.py:85> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.479 seconds
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Executing <Task pending name='Task-627' coro=<TestCapture.test_cli_preview_cancel_and_confirm() running at /workspace/contextmesh/tests/test_intelligence.py:85> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.588 seconds
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Executing <Task pending name='Task-627' coro=<TestCapture.test_cli_preview_cancel_and_confirm() running at /workspace/contextmesh/tests/test_intelligence.py:85> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.539 seconds
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:45095/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-627' coro=<TestCapture.test_cli_preview_cancel_and_confirm() done, defined at /workspace/contextmesh/tests/test_intelligence.py:67> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.174 seconds
+ok
+test_model_must_ground_drafts (test_intelligence.TestCapture.test_model_must_ground_drafts) ... ok
+test_sensitive_excerpts_are_blocked_before_preview_or_network (test_intelligence.TestCapture.test_sensitive_excerpts_are_blocked_before_preview_or_network) ... ok
+test_superseded_partial_and_private (test_intelligence.TestCapture.test_superseded_partial_and_private) ... ok
+test_live_scopes_only (test_intelligence.TestRecall.test_live_scopes_only) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+[0;93m2026-12-19 17:32:07.753322787 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:58513/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-683' coro=<TestRecall.test_live_scopes_only() done, defined at /workspace/contextmesh/tests/test_intelligence.py:91> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.168 seconds
+ok
+test_real_bge_paraphrase (test_intelligence.TestRecall.test_real_bge_paraphrase) ... ok
+test_model_results_can_be_rescored_without_a_model (test_relay.TestRecordedRelay.test_model_results_can_be_rescored_without_a_model) ... ok
+test_grader_checks_versions_omissions_and_negative_tests (test_relay.TestRelay.test_grader_checks_versions_omissions_and_negative_tests) ... ok
+test_live_model_cannot_request_writes (test_relay.TestRelay.test_live_model_cannot_request_writes) ... HTTP Request: POST http://localhost/v1/chat/completions "HTTP/1.1 200 OK"
+ok
+test_schema_applies_only_to_answer_and_does_not_bypass_grading (test_relay.TestRelay.test_schema_applies_only_to_answer_and_does_not_bypass_grading) ... HTTP Request: POST http://localhost/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST http://localhost/v1/chat/completions "HTTP/1.1 200 OK"
+ok
+test_scripted_control_observes_post_restart_scope (test_relay.TestRelay.test_scripted_control_observes_post_restart_scope) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52827/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+StreamableHTTP session manager started
+Executing <Task pending name='Task-726' coro=<TestRelay.test_scripted_control_observes_post_restart_scope() running at /workspace/contextmesh/tests/test_relay.py:24> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.176 seconds
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:39613/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-726' coro=<TestRelay.test_scripted_control_observes_post_restart_scope() done, defined at /workspace/contextmesh/tests/test_relay.py:23> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.131 seconds
+ok
+test_installed_client_and_reader (test_review.TestCLI.test_installed_client_and_reader) ... StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52941/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52941/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52941/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52941/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:52941/mcp "HTTP/1.1 200 OK"
+[0;93m2026-12-19 17:32:09.782179584 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+StreamableHTTP session manager shutting down
+Executing <Task finished name='Task-779' coro=<TestCLI.test_installed_client_and_reader() done, defined at /workspace/contextmesh/tests/test_review.py:73> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.848 seconds
+ok
+test_demo_runs_end_to_end (test_review.TestReview.test_demo_runs_end_to_end) ... [0;93m2026-12-19 17:32:10.613174486 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+ok
+test_explanation_uses_the_current_audience_and_matched_phrases (test_review.TestReview.test_explanation_uses_the_current_audience_and_matched_phrases) ... ok
+test_markdown_and_report_escaping (test_review.TestReview.test_markdown_and_report_escaping) ... ok
+test_reverse_cases_and_ambiguity (test_review.TestReview.test_reverse_cases_and_ambiguity) ... ok
+test_withdrawn_predecessor_and_overlapping_terms (test_review.TestReview.test_withdrawn_predecessor_and_overlapping_terms) ... ok
+test_independent_sdk_clients (test_trials.TestClients.test_independent_sdk_clients) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 202 Accepted"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:37879/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+ok
+test_kills_and_timeout (test_trials.TestCrashRecovery.test_kills_and_timeout) ... execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3611 running stdin=<_UnixWritePipeTransport fd=8 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=9 polling>>
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+StreamableHTTP session manager started
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Negotiated protocol version: 2025-11-25
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 202 Accepted"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type ListToolsRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3624 running stdin=<_UnixWritePipeTransport fd=12 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=13 polling>>
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3625 running stdin=<_UnixWritePipeTransport fd=15 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=16 polling>>
+Terminating session: None
+Terminating session: None
+Terminating session: None
+<_UnixReadPipeTransport fd=13 polling> was closed by peer
+<_UnixWritePipeTransport fd=12 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3624 running stdin=<_UnixWritePipeTransport closed fd=12 closed> stdout=<_UnixReadPipeTransport closed fd=13 closed>> exited with return code -9
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3627 running stdin=<_UnixWritePipeTransport fd=12 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=13 polling>>
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+<_UnixReadPipeTransport fd=16 polling> was closed by peer
+<_UnixWritePipeTransport fd=15 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3625 running stdin=<_UnixWritePipeTransport closed fd=15 closed> stdout=<_UnixReadPipeTransport closed fd=16 closed>> exited with return code -9
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3629 running stdin=<_UnixWritePipeTransport fd=15 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=16 polling>>
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+<_UnixReadPipeTransport fd=13 polling> was closed by peer
+<_UnixWritePipeTransport fd=12 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3627 running stdin=<_UnixWritePipeTransport closed fd=12 closed> stdout=<_UnixReadPipeTransport closed fd=13 closed>> exited with return code -9
+Processing request of type CallToolRequest
+Terminating session: None
+HTTP Request: POST http://127.0.0.1:56907/mcp "HTTP/1.1 200 OK"
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3631 running stdin=<_UnixWritePipeTransport fd=12 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=13 polling>>
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+<_UnixReadPipeTransport fd=9 polling> was closed by peer
+<_UnixWritePipeTransport fd=8 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3611 running stdin=<_UnixWritePipeTransport closed fd=8 closed> stdout=<_UnixReadPipeTransport closed fd=9 closed>> exited with return code -9
+<_UnixReadPipeTransport fd=13 polling> was closed by peer
+<_UnixWritePipeTransport fd=12 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3631 running stdin=<_UnixWritePipeTransport closed fd=12 closed> stdout=<_UnixReadPipeTransport closed fd=13 closed>> exited with return code -9
+<_UnixReadPipeTransport fd=16 polling> was closed by peer
+<_UnixWritePipeTransport fd=15 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3629 running stdin=<_UnixWritePipeTransport closed fd=15 closed> stdout=<_UnixReadPipeTransport closed fd=16 closed>> exited with return code -9
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3637 running stdin=<_UnixWritePipeTransport fd=8 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=9 polling>>
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+StreamableHTTP session manager started
+HTTP Request: GET http://127.0.0.1:46085/mcp "HTTP/1.1 401 Unauthorized"
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3638 running stdin=<_UnixWritePipeTransport fd=11 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=12 polling>>
+execute program '/tmp/mesh-dev/bin/python': <_UnixSubprocessTransport pid=3639 running stdin=<_UnixWritePipeTransport fd=14 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=15 polling>>
+Terminating session: None
+Terminating session: None
+Terminating session: None
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Terminating session: None
+Processing request of type ListToolsRequest
+Terminating session: None
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Terminating session: None
+Terminating session: None
+<_UnixReadPipeTransport fd=9 polling> was closed by peer
+<_UnixWritePipeTransport fd=8 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3637 running stdin=<_UnixWritePipeTransport closed fd=8 closed> stdout=<_UnixReadPipeTransport closed fd=9 closed>> exited with return code -9
+<_UnixReadPipeTransport fd=12 polling> was closed by peer
+<_UnixWritePipeTransport fd=11 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3638 running stdin=<_UnixWritePipeTransport closed fd=11 closed> stdout=<_UnixReadPipeTransport closed fd=12 closed>> exited with return code -9
+<_UnixReadPipeTransport fd=15 polling> was closed by peer
+<_UnixWritePipeTransport fd=14 idle bufsize=0> was closed by peer
+<_UnixSubprocessTransport pid=3639 running stdin=<_UnixWritePipeTransport closed fd=14 closed> stdout=<_UnixReadPipeTransport closed fd=15 closed>> exited with return code -9
+ok
+test_distinguish_lookup_rework_and_failure (test_trials.TestScoring.test_distinguish_lookup_rework_and_failure) ... ok
+test_strict_scoring_both_directions (test_trials.TestScoring.test_strict_scoring_both_directions) ... ok
+test_4b_delivery_only_constrains_final_output (test_trials.TestTrialRecords.test_4b_delivery_only_constrains_final_output) ... ok
+test_clarified_instructions (test_trials.TestTrialRecords.test_clarified_instructions) ... ok
+test_offline_rescoring (test_trials.TestTrialRecords.test_offline_rescoring) ... ok
+test_upgrade_compares_only_matched_tasks (test_trials.TestTrialRecords.test_upgrade_compares_only_matched_tasks) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 35.099s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "企业试点": {
+    "method": "email",
+    "version": "D2",
+    "decision_id": "ddc8c01e-79b4-4d0f-ae34-03f76f5458c6"
+  },
+  "公众版": {
+    "method": "email",
+    "version": "D1",
+    "decision_id": "952b1390-7997-4354-a12f-5347ced39749"
+  }
+}

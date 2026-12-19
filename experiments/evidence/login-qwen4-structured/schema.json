@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "Acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "企业试点": {
+          "$ref": "#/$defs/Case"
+        },
+        "公众版": {
+          "$ref": "#/$defs/Case"
+        }
+      },
+      "required": [
+        "企业试点",
+        "公众版"
+      ],
+      "title": "Acceptance",
+      "type": "object"
+    },
+    "Case": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^D[1-9][0-9]*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "allow": {
+          "enum": [
+            "sms",
+            "email"
+          ],
+          "title": "Allow",
+          "type": "string"
+        },
+        "deny": {
+          "enum": [
+            "sms",
+            "email"
+          ],
+          "title": "Deny",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "version",
+        "allow",
+        "deny"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
+    "Config": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^D[1-9][0-9]*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "sms",
+            "email"
+          ],
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "version",
+        "method"
+      ],
+      "title": "Config",
+      "type": "object"
+    },
+    "Implementation": {
+      "additionalProperties": false,
+      "properties": {
+        "企业试点": {
+          "$ref": "#/$defs/Config"
+        },
+        "公众版": {
+          "$ref": "#/$defs/Config"
+        }
+      },
+      "required": [
+        "企业试点",
+        "公众版"
+      ],
+      "title": "Implementation",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^D[1-9][0-9]*$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "version"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "Versions": {
+      "additionalProperties": false,
+      "properties": {
+        "企业试点": {
+          "$ref": "#/$defs/Reference"
+        },
+        "公众版": {
+          "$ref": "#/$defs/Reference"
+        }
+      },
+      "required": [
+        "企业试点",
+        "公众版"
+      ],
+      "title": "Versions",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "const": "Login",
+      "title": "Project",
+      "type": "string"
+    },
+    "expected_versions": {
+      "$ref": "#/$defs/Versions"
+    },
+    "dev": {
+      "$ref": "#/$defs/Implementation"
+    },
+    "qa": {
+      "$ref": "#/$defs/Acceptance"
+    }
+  },
+  "required": [
+    "project",
+    "expected_versions",
+    "dev",
+    "qa"
+  ],
+  "title": "Application",
+  "type": "object"
+}

@@ -1,0 +1,34 @@
+{
+  "note": {
+    "scored": 6,
+    "errors": 0,
+    "before": {
+      "correct": 0,
+      "bad_shape": 2,
+      "wrong_behavior": 4,
+      "stale": 2
+    },
+    "after": {
+      "correct": 0,
+      "bad_shape": 0,
+      "wrong_behavior": 6,
+      "stale": 2
+    }
+  },
+  "current": {
+    "scored": 6,
+    "errors": 0,
+    "before": {
+      "correct": 0,
+      "bad_shape": 4,
+      "wrong_behavior": 2,
+      "stale": 0
+    },
+    "after": {
+      "correct": 1,
+      "bad_shape": 0,
+      "wrong_behavior": 5,
+      "stale": 0
+    }
+  }
+}

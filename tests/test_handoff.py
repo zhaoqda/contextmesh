@@ -108,6 +108,17 @@ class TestHandoff(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 await self.publish(topic="新主题", decision="短信", phrase="密码")
 
+    async def test_current_only_handoff_preserves_scope_and_cursor(self):
+        async with self.clients():
+            first, second = await self.fork()
+            query = {"audiences": ["试点", "公众"], "topic": "登录"}
+            full = await call(self.b, "handoff_context", **query)
+            compact = await call(self.b, "handoff_context", **query, include_history=False)
+            self.assertTrue(any(rule["previous"] for rule in full["rules"]))
+            self.assertEqual(compact, full | {"rules": [r | {"previous": []} for r in full["rules"]]})
+            self.assertEqual({r["audience"]: r["id"] for r in compact["rules"]},
+                             {"试点": second["id"], "公众": first["id"]})
+
     async def test_alias_across_reads_and_writes(self):
         async with self.clients():
             first = await self.publish()

@@ -1,0 +1,133 @@
+{
+  "model": "qwen3-4b-instruct-2507-q4_k_m",
+  "before": {
+    "total": {
+      "tasks": 8,
+      "first_pass": 0,
+      "accepted": 1,
+      "stale": 1,
+      "reworked_roles": 8,
+      "lookups": 0,
+      "infrastructure_error": 0,
+      "roles_passed_first": 8,
+      "invalid_shape_first": 2,
+      "first_errors": {
+        "fields": 2,
+        "method": 6,
+        "stale": 1,
+        "version": 1
+      },
+      "calls": 24,
+      "prompt_tokens": 3355,
+      "completion_tokens": 1240,
+      "total_seconds": 145.3,
+      "median_seconds": 18.39
+    },
+    "arms": {
+      "current": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 0,
+        "stale": 0,
+        "reworked_roles": 4,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 4,
+        "invalid_shape_first": 2,
+        "first_errors": {
+          "fields": 2,
+          "method": 2
+        },
+        "calls": 12,
+        "prompt_tokens": 1673,
+        "completion_tokens": 578,
+        "total_seconds": 70.38,
+        "median_seconds": 18.33
+      },
+      "note": {
+        "tasks": 4,
+        "first_pass": 0,
+        "accepted": 1,
+        "stale": 1,
+        "reworked_roles": 4,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 4,
+        "invalid_shape_first": 0,
+        "first_errors": {
+          "method": 4,
+          "stale": 1,
+          "version": 1
+        },
+        "calls": 12,
+        "prompt_tokens": 1682,
+        "completion_tokens": 662,
+        "total_seconds": 74.92,
+        "median_seconds": 18.67
+      }
+    }
+  },
+  "after": {
+    "total": {
+      "tasks": 8,
+      "first_pass": 6,
+      "accepted": 6,
+      "stale": 2,
+      "reworked_roles": 3,
+      "lookups": 0,
+      "infrastructure_error": 0,
+      "roles_passed_first": 13,
+      "invalid_shape_first": 0,
+      "first_errors": {
+        "method": 3,
+        "stale": 3,
+        "version": 3
+      },
+      "calls": 19,
+      "prompt_tokens": 2776,
+      "completion_tokens": 1071,
+      "total_seconds": 137.62,
+      "median_seconds": 15.18
+    },
+    "arms": {
+      "current": {
+        "tasks": 4,
+        "first_pass": 4,
+        "accepted": 4,
+        "stale": 0,
+        "reworked_roles": 0,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 8,
+        "invalid_shape_first": 0,
+        "first_errors": {},
+        "calls": 8,
+        "prompt_tokens": 1056,
+        "completion_tokens": 448,
+        "total_seconds": 57.91,
+        "median_seconds": 14.54
+      },
+      "note": {
+        "tasks": 4,
+        "first_pass": 2,
+        "accepted": 2,
+        "stale": 2,
+        "reworked_roles": 3,
+        "lookups": 0,
+        "infrastructure_error": 0,
+        "roles_passed_first": 5,
+        "invalid_shape_first": 0,
+        "first_errors": {
+          "method": 3,
+          "stale": 3,
+          "version": 3
+        },
+        "calls": 11,
+        "prompt_tokens": 1720,
+        "completion_tokens": 623,
+        "total_seconds": 79.7,
+        "median_seconds": 19.49
+      }
+    }
+  }
+}
