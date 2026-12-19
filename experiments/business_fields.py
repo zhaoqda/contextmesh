@@ -42,7 +42,8 @@ def normalize(text):
 
 def sources(path):
     report = score(path)
-    require(report["mode"] == "local", "use the local model that produced the source run")
+    require(report["mode"] == "local" and not report.get("qa_policy"),
+            "use the source run from the original model-only QA experiment")
     records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     for (case, arm), row in zip(schedule(), records):
         if case.pattern in ("single", "rollback"):

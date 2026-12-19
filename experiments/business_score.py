@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from math import fsum
 from pathlib import Path
 from statistics import median
 
@@ -18,7 +19,16 @@ from .business_cases import (
     render,
     schedule,
 )
+from .business_qa import derive, policy_format, policy_prompt
 from .delivery import require
+
+
+def verify_derived(domain, extracted, logged):
+    answer = derive(domain, extracted)
+    # Python's True == 1 and 1.0 == 1 would otherwise hide corrupted test assertions.
+    require(json.dumps(logged, sort_keys=True) == json.dumps(answer, sort_keys=True),
+            "incorrect derived QA answer")
+    return answer
 
 
 def verify(row, case, arm):
@@ -29,7 +39,13 @@ def verify(row, case, arm):
     calls = []
     for role in ROLES:
         entry = row["roles"][role]
-        require(entry["prompt"] == prompt(case, role, render(case, arm)), "changed first prompt")
+        records = render(case, arm)
+        use_policy = role == "qa" and row.get("qa_policy", False)
+        if use_policy:
+            require(entry.get("params") == (row["params"] | {"response_format": policy_format()}),
+                    "QA policy request settings differ")
+        question = policy_prompt(case.domain, records) if use_policy else prompt(case, role, records)
+        require(entry["prompt"] == question, "changed first prompt")
         attempts = entry["calls"]
         require(1 <= len(attempts) <= 2, "outside retry budget")
         calls.extend(attempts)
@@ -40,6 +56,11 @@ def verify(row, case, arm):
                 infrastructure.append(reply["error"])
                 continue
             answer = parse(reply["raw"])
+            if use_policy:
+                require("derived" in reply, "missing derived QA answer")
+                answer = verify_derived(case.domain, answer, reply["derived"])
+            else:
+                require("derived" not in reply, "unexpected derived answer")
             problems = errors(case, role, answer)
             require(problems == reply["failures"], "inconsistent saved score")
             require(last == (not problems or index == 1 or row["mode"] == "control"), "invalid retry policy")
@@ -66,7 +87,7 @@ def verify(row, case, arm):
 def totals(rows):
     valid = [row for row in rows if not row["infra"]]
     calls = [c for row in rows for c in row["calls"]]
-    seconds = [sum(c["seconds"] for c in row["calls"]) for row in valid]
+    seconds = [fsum(c["seconds"] for c in row["calls"]) for row in valid]
     counts = Counter()
     for row in valid:
         counts.update(row["first_errors"])
@@ -77,7 +98,7 @@ def totals(rows):
         "roles_first": {role: sum(r["roles"][role] for r in valid) for role in ROLES},
         "first_role_errors": dict(counts), "calls": len(calls),
         "median_model_seconds": round(median(seconds), 2) if seconds else None,
-        "total_model_seconds": round(sum(seconds), 2),
+        "total_model_seconds": round(fsum(seconds), 2),
     }
     for name in ("prompt_tokens", "completion_tokens"):
         values = [c.get("usage", {}).get(name) for c in calls]
@@ -104,6 +125,8 @@ def score(path):
     raw = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     require(len(raw) == len(schedule()), "incomplete run")
     mode, params = raw[0]["mode"], raw[0]["params"]
+    qa_policy = raw[0].get("qa_policy", False)
+    require(type(qa_policy) is bool and not (qa_policy and mode == "control"), "invalid QA mode")
     require(mode in ("control", "local", "remote"), "unknown mode")
     expected = {} if mode == "control" else settings(
         params["model"], mode == "remote", reasoning=mode == "remote" and "reasoning_effort" in params)
@@ -113,6 +136,7 @@ def score(path):
     trials = []
     for row, (case, arm) in zip(raw, schedule()):
         require(row["mode"] == mode and row["params"] == expected, "mixed models or budgets")
+        require(row.get("qa_policy", False) is qa_policy, "mixed QA modes")
         require(row["plan_sha256"] == plan_hash, "plan hash mismatch")
         trials.append(verify(row, case, arm))
     served = sorted({c.get("served_model") for row in trials for c in row["calls"] if c.get("served_model")})
@@ -123,6 +147,7 @@ def score(path):
     require(sum(map(len, pairs["first"].values())) == len(CASES), "missing pair")
     return {
         "mode": mode, "params": params, "served": served, "plan_sha256": plan_hash,
+        **({"qa_policy": True} if qa_policy else {}),
         "arms": {a: totals([t for t in trials if t["arm"] == a]) for a in ARMS},
         "by_domain": {domain: {a: totals([t for t in trials if t["arm"] == a and t["domain"] == domain])
                                for a in ARMS} for domain in DOMAINS},

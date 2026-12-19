@@ -16,6 +16,7 @@ from contextmesh import connect, grant, initialize
 from contextmesh_review.client import call, running, session, validate_endpoint
 
 from .business_cases import GROUPS, ROLES, errors, evaluate, prompt, render, schedule
+from .business_qa import derive, policy_format, policy_prompt
 from .delivery import require
 
 PLAN = Path(__file__).parent / "evidence/business/plan.md"
@@ -141,8 +142,15 @@ async def infer(http, url, params, messages):
         return {"error": type(exc).__name__}
 
 
-async def respond(http, endpoint, params, case, role, records):
-    messages = [{"role": "user", "content": prompt(case, role, records)}]
+async def respond(http, endpoint, params, case, role, records, *, qa_policy=False):
+    use_policy = qa_policy and role == "qa"
+    if use_policy:
+        require(endpoint is not None, "policy QA needs a model")
+        params = params | {"response_format": policy_format()}
+        question = policy_prompt(case.domain, records)
+    else:
+        question = prompt(case, role, records)
+    messages = [{"role": "user", "content": question}]
     calls = []
     for _ in range(2):
         if endpoint is None:
@@ -152,13 +160,19 @@ async def respond(http, endpoint, params, case, role, records):
         calls.append(result)
         if "error" in result:
             break
-        problems = errors(case, role, parse(result["raw"]))
+        answer = parse(result["raw"])
+        if use_policy:
+            answer = result["derived"] = derive(case.domain, answer)
+        problems = errors(case, role, answer)
         result["failures"] = problems
         if not problems:
             break
         messages.extend([{"role": "assistant", "content": result["raw"]},
                          {"role": "user", "content": correction(problems)}])
-    return {"prompt": messages[0]["content"], "calls": calls}
+    entry = {"prompt": question, "calls": calls}
+    if use_policy:
+        entry["params"] = params
+    return entry
 
 
 async def trial(db, http, endpoint, params, case, arm, row):
@@ -173,11 +187,11 @@ async def trial(db, http, endpoint, params, case, arm, row):
         for role in ROLES:
             async with session(url, keys[role]) as mcp:
                 records = await read(mcp, case, arm, ids)
-            entry = await respond(http, endpoint, params, case, role, records)
+            entry = await respond(http, endpoint, params, case, role, records, qa_policy=row.get("qa_policy", False))
             row["roles"][role] = entry
             last = entry["calls"][-1]
             if last.get("failures") == []:
-                answers[role] = parse(last["raw"])
+                answers[role] = last["derived"] if "derived" in last else parse(last["raw"])
         if set(answers) == set(ROLES):
             row["receipt"] = apply(db, case, ids, answers)
     with closing(connect(db)) as conn:
@@ -185,7 +199,8 @@ async def trial(db, http, endpoint, params, case, arm, row):
     require(row["writes"] == int("receipt" in row), "wrong release count")
 
 
-async def run(out, mode, model=None, port=None, *, reasoning=False):
+async def run(out, mode, model=None, port=None, *, reasoning=False, qa_policy=False):
+    require(not qa_policy or mode in ("local", "remote"), "policy QA needs a model")
     headers, endpoint = {}, None
     if mode == "remote":
         endpoint, model, headers = remote_config()
@@ -200,6 +215,8 @@ async def run(out, mode, model=None, port=None, *, reasoning=False):
         with out.open("x", encoding="utf-8") as log:
             for case, arm in schedule():
                 row = {"mode": mode, "params": params, "case": case.key, "arm": arm, "plan_sha256": plan_hash}
+                if qa_policy:
+                    row["qa_policy"] = True
                 try:
                     with tempfile.TemporaryDirectory() as folder:
                         await trial(Path(folder) / "case.db", http, endpoint, params, case, arm, row)
@@ -221,12 +238,16 @@ if __name__ == "__main__":
     mode.add_argument("--remote", action="store_true", help="Send synthetic trials to CONTEXTMESH_CHAT_URL.")
     mode.add_argument("--control", action="store_true", help="Scripted positive control with no model.")
     parser.add_argument("--reasoning", action="store_true", help="For hosted reasoning models, use low effort and omit temperature.")
+    parser.add_argument("--qa-policy", action="store_true",
+                        help="Extract test evidence with a model, then derive probes using reviewed test policies.")
     parser.add_argument("--port", type=int)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    if args.qa_policy and args.control:
+        parser.error("--qa-policy requires --local or --remote")
     if args.reasoning and not args.remote:
         parser.error("--reasoning is a hosted API option, use with --remote")
     if args.local and (args.port is None or not 0 < args.port < 65536):
         parser.error("--local requires a valid --port")
     selected = "local" if args.local else "remote" if args.remote else "control"
-    asyncio.run(run(args.out, selected, args.local, args.port, reasoning=args.reasoning))
+    asyncio.run(run(args.out, selected, args.local, args.port, reasoning=args.reasoning, qa_policy=args.qa_policy))

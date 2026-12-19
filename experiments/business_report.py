@@ -74,6 +74,8 @@ def detail(case, arm, row):
                 text = compact(json.loads(raw))
             except ValueError:
                 text = escape(raw or reply.get("error", ""))
+            if "derived" in reply:
+                text = f"模型依据　{text}<br>策略预期　{compact(reply['derived'])}"
             css = "ok" if label == "正确" else "bad"
             step = "返修" if i else "首答"
             parts.append(f'<div class="answer">{title}{step}　<span class="{css}">{label}</span>'
@@ -84,6 +86,10 @@ def detail(case, arm, row):
 def section(path, index):
     report = score(path)
     title = escape(report["params"].get("model", "脚本校验"))
+    qa_hint = "测试填写 [版本号, 结果一, 结果二]"
+    if report.get("qa_policy"):
+        title += " · 模型提取与测试策略"
+        qa_hint = "测试模型独立提取版本和参数，测试策略生成 [版本号, 结果一, 结果二]"
     entries = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     records = {(r["case"], r["arm"]): r for r in entries}
     parts = [f'<section id="model{index}"><h2>{title}</h2><div class="over"><table><thead><tr>'
@@ -107,7 +113,7 @@ def section(path, index):
         parts.extend([f"<details><summary><b>{case.rule.name} · {PATTERNS[case.pattern]}</b>",
                       *(status(row) for row in rows), '</summary><div class="pane">',
                       f"<strong>{names}</strong><p>{case.rule.policy}测试依次判断{case.rule.probes}。</p>",
-                      '<p class="hint">开发填写 [版本号, 参数]，测试填写 [版本号, 结果一, 结果二]。1 表示允许，0 表示拒绝。</p>',
+                      f'<p class="hint">开发填写 [版本号, 参数]，{qa_hint}。1 表示允许，0 表示拒绝。</p>',
                       f'<code class="cases">开发标准答案　{compact(case.answer("dev"))}<br>'
                       f'测试标准答案　{compact(case.answer("qa"))}</code><div class="grid">',
                       *(detail(case, a, row) for a, row in zip(ARMS, rows)), "</div></div></details>"])
