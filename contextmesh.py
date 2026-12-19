@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
+from contextmesh_execution import initialize_executions, register_execution
 from contextmesh_review.retrieval import encoder, install_model, rank
 
 
@@ -83,6 +84,7 @@ def initialize(path):
                     db.executemany("INSERT INTO scope_parents VALUES(?,?,?)",
                                    [(child["id"], g, parent["id"]) for g in overlap])
                     groups.difference_update(overlap)
+        initialize_executions(db)
         return initialize_search(db)
 
 
@@ -253,7 +255,7 @@ def resolve_reference(db, project, reference_id, audience):
             "current": record(db, head) if head else None}
 
 
-def build_app(path, host="127.0.0.1", *, register_tools=None):
+def build_app(path, host="127.0.0.1", *, register_tools=None, execution_handlers=None):
     has_trigram = initialize(path)
     server = FastMCP("ContextMesh", host=host, stateless_http=True, json_response=True,
                      instructions="Search current decisions before project work. Publish only confirmed shared facts.")
@@ -481,6 +483,7 @@ def build_app(path, host="127.0.0.1", *, register_tools=None):
                 log_change(db, project, author, "withdrawn", id, affected)
         return {"id": id, "withdrawn": True}
 
+    register_execution(server, path, execution_handlers)
     if register_tools is not None:
         register_tools(server, path)
     app = server.streamable_http_app()
@@ -509,7 +512,9 @@ def main():
         release = "source"
     parser.add_argument("--version", action="version", version=f"ContextMesh {release}")
     parser.add_argument("--db", type=Path, default=Path("contextmesh.sqlite3"))
+    from contextmesh_review import execution_cli
     commands = parser.add_subparsers(dest="command", required=True)
+    execution_cli.add_parser(commands)
     member = commands.add_parser("grant", help="Create or rotate a member token; stdout is the token.")
     member.add_argument("project")
     member.add_argument("name")
@@ -552,12 +557,14 @@ def main():
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
-    if args.command in ("demo", "review", "capture", "recall", "setup-model"):
+    if args.command in ("demo", "review", "capture", "recall", "setup-model", "execution"):
         from contextmesh_review.capture import capture
         from contextmesh_review.client import recall_decisions, run_review
         logging.basicConfig(level=logging.WARNING)
         try:
-            if args.command == "setup-model":
+            if args.command == "execution":
+                asyncio.run(execution_cli.run(args))
+            elif args.command == "setup-model":
                 print("本地语义模型已安装", install_model())
             elif args.command == "recall":
                 asyncio.run(recall_decisions(args))

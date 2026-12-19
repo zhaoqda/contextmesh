@@ -183,6 +183,26 @@ class TestBusinessEvidence(unittest.TestCase):
             self.assertEqual(row["writes_after_stale"], 0)
             self.assertEqual(row["fresh_receipt"]["committed"], 6)
 
+    def test_guarded_races_report_the_changed_audience_and_one_commit(self):
+        records = (EVIDENCE / "guarded-race.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(records), len(CASES))
+        for index, (case, line) in enumerate(zip(CASES, records)):
+            row = json.loads(line)
+            self.assertEqual(row["case"], case.key)
+            self.assertEqual(row["target"], case.rule.audiences[index % 3])
+            self.assertEqual(row["previous"], case.answer("dev")[GROUPS[index % 3]])
+            self.assertEqual(row["previous"][1] == row["current"][1], bool(index % 2))
+            self.assertEqual(row["conflict"]["code"], "version_conflict")
+            change, = row["conflict"]["conflicts"]
+            self.assertEqual(change["audience"], row["target"])
+            self.assertNotEqual(change["current_id"], change["expected_id"])
+            self.assertEqual(change["current_id"], row["fresh_receipt"]["refs"][row["target"]])
+            self.assertEqual(row["writes_after_stale"], 0)
+            self.assertEqual(row["fresh_receipt"]["committed"], 6)
+            self.assertEqual(row["receipt"]["mode"], "transaction")
+            self.assertEqual(row["receipt"]["revision"], 1)
+            self.assertTrue(row["retry_replayed"])
+
     def test_report_handles_untrusted_answers(self):
         from experiments.business_report import build, detail
 

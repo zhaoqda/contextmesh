@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contextmesh"
-version = "0.7.1"
+version = "0.8.0"
 description = "A project-scoped MCP decision pool for teams"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,7 +19,7 @@ semantic = ["numpy>=1.24", "onnxruntime>=1.18,<2", "tokenizers>=0.19,<1"]
 contextmesh = "contextmesh:main"
 
 [tool.setuptools]
-py-modules = ["contextmesh"]
+py-modules = ["contextmesh", "contextmesh_execution"]
 packages = ["contextmesh_review"]
 
 [tool.setuptools.package-data]

@@ -5,7 +5,7 @@ display_name_en: Decision Impact Check
 description: 识别明确敲定的团队决定，按自然语言提问检索现行依据。需求有变、评审清单、准备提测、发版前检查或交接时，将当前工作文件与最新已确认决定逐项对照，指出仍需修改的原文并给出最小修订。
 description_zh: 对照项目决定检查现有验收清单，找出具体过时条目、保留项和待澄清项。
 description_en: Review existing acceptance criteria against scoped project decisions and cite the exact change needed.
-version: "0.7.1"
+version: "0.8.0"
 author: ContextMesh contributors
 ---
 
@@ -27,6 +27,14 @@ author: ContextMesh contributors
 - 优先列出 needs_review 的原文、现行决定和出处，结合上下文区分“只需更新引用”和“验收动作也要改”。current 表示该人群的引用仍有效。对其余项明确说明缺字段、未知引用、人群不符或暂无规则。只查单条引用时可用 check_reference。旧服务没有批量工具时，用单条工具逐项核对有效输入。未经用户要求不修改清单。
 - recent_context 用于交接和追溯；历史记录不能直接作为当前规则。撤回本人决定时核对 ID 和用户意图后调用 withdraw_context。
 - 服务不可达或未授权时提示连接问题。只有用户选择本地文件模式时才切换数据源。以下目录读写流程适用于本地模式，清单审查原则适用于两种模式。
+
+## 独立验收和执行保护
+
+- 担任测试角色时，从自己的只读会话调用 handoff_context，指定明确的人群和主题，用 include_history=false 读取现行规则。独立记录每组的决定 ID、参数和出处，再写应允许、应拒绝及边界相等时的预期。先作答，再与开发结果对照。参数缺失、单位不明或版本不符时列明问题，暂停执行。
+- 只有用户要求应用指定配置或保存执行快照时才进入执行流程。连接器需提供 prepare_execution、check_execution、commit_execution 和 get_execution。缺少工具时说明限制，不以直接写文件、运行命令或调用外部服务替代受保护的提交。
+- 用 prepare_execution 指定目标、主题和全部人群，保留原始 plan。用 check_execution 复核，展示项目、目标、模式、修订号和各组依据。snapshot 只保存快照，transaction 还会更改服务端配置的业务表。如用户需要业务写入而目标只提供快照，应停下说明。
+- 提交前确认用户已经批准这份具体计划。只有 can_commit 为真且计划未变时才能调用 commit_execution。为本次操作生成一个稳定的唯一 request_id，连同计划保存在用户允许的位置。若回执丢失，只能以同一身份和原计划、原请求 ID 重试。若无法找回原请求，先查 get_execution，禁止另起请求盲目重试。
+- 收到 version_conflict 时从 structuredContent.error.conflicts 展示发生变化的人群、原 ID、当前 ID 和作者。收到 revision_conflict 时查同一目标的最新执行。遇到冲突停止，等待确认新计划。提交后核对 get_execution 的 revision 和 is_current。回执重放只证明历史提交成功，不能据此声明外部系统已更新。
 
 ## 审查现有交付物
 

@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 *.sqlite3*
+*.plan.json
 .env
 build/
 *.egg-info/
