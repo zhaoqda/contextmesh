@@ -2,7 +2,23 @@
 
 [![CI](https://github.com/zhaoqda/contextmesh/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaoqda/contextmesh/actions/workflows/ci.yml)
 
-**让接手工作的 AI 找到同事已经敲定的变化。** ContextMesh 是可自托管的团队决定库。成员通过 MCP 共享已确认的结论，保留适用人群、发布人、来源和版本历史。附带一个能在本机审查 Markdown 清单的命令行客户端。
+**让接手的 AI 查到现行决定，在写入前拦住过期版本。** ContextMesh 是可自托管的团队决定库。成员通过 MCP 共享已确认的结论，保留适用人群、发布人、来源和版本历史。命令行支持审查 Markdown 清单和提交经过版本核对的配置。
+
+[执行保护](docs/execution.md) · [测试角色的独立验收](experiments/QA.md) · [WorkBuddy 接入](#接入-workbuddy) · [MCP 工具](#已实现的-mcp-工具)
+
+## 试试执行保护
+
+Bob 刚核对完两组用户的 7 天退款配置，Alice 把试点改成了 14 天。即使 Bob 的预检已经通过，旧计划仍会在提交时被整笔拒绝。下面的演示使用临时数据库和两个 MCP 客户端，不需要模型密钥。
+
+```sh
+uvx --from git+https://github.com/zhaoqda/contextmesh.git contextmesh execution demo
+```
+
+已安装 0.8.0 的用户直接运行 `contextmesh execution demo`。先看 `rows_after_conflict` 是否为 0，再看重新确认后的 `refund_days`。公众仍是 7 天，试点变成 14 天。最后用相同请求重试，只产生一次修订。
+
+默认服务保存可追溯的配置快照。演示额外注册了同一 SQLite 库中的业务写入函数。接入外部系统时，仍需在目标系统的写入点做版本校验和请求去重。[命令行用法、错误处理和业务接入](docs/execution.md)
+
+## 审查一份交接清单
 
 Alice 把企业试点的登录方式从短信改为邮箱。Bob 接到一份旧清单，上面写的是“首批企业客户”，也没有决定 ID。团队已把这个名称登记为企业试点的别名。Bob 跑一次审查，就能看到哪些措辞值得复核。
 
@@ -20,15 +36,17 @@ Alice 把企业试点的登录方式从短信改为邮箱。Bob 接到一份旧�
 
 在源码根目录运行 `python -m experiments.workbuddy --sdk-check --out sdk.json` 可用两个独立的 Python MCP 会话做本地预检。接入 WorkBuddy 时，请按试用说明分别配置开发和测试会话。运行 `python -m experiments.score_trials --upgrade` 可离线复核三款模型在相同任务上的表现。
 
-要逐项查看两款本地模型的回答，可在源码根目录生成一份离线报告。命令重算存档中的结果，不会请求模型。
+在[测试角色复测](experiments/QA.md)中，Qwen3-4B 独立提取版本和参数，由测试策略生成边界及拒绝用例。12 个合成任务中，开发和测试一起读现行规则时交付通过 9 项，读普通变更说明时通过 1 项。现行规则组有两次漏填灰度阈值和一次引用错误的权限版本，均未写入样例表。
+
+要逐项查看原纯模型回答和新测试策略的结果，可在源码根目录生成一份离线报告。命令重算存档中的结果，不会请求模型。
 
 ```sh
-python -m experiments.business_report experiments/evidence/business/oss20b.jsonl experiments/evidence/business/qwen4.jsonl --fields experiments/evidence/business/fields.jsonl --out business.html
+python -m experiments.business_report experiments/evidence/business/oss20b.jsonl experiments/evidence/business/qwen4.jsonl experiments/evidence/business/qa-paired.jsonl --fields experiments/evidence/business/fields.jsonl --out business.html
 ```
 
 在源码根目录安装依赖后，运行 `python -m experiments.delivery --out login-run` 可在临时库中演示四条登录路径、两种故意误改和过期申请拦截。请使用新的输出目录。默认使用脚本，真实模型模式另见实验说明。
 
-## 先试一份清单
+### 生成离线报告
 
 Python 3.10+，在虚拟环境中运行。已装 uv 的用户也可以直接执行第一条命令。
 
@@ -98,7 +116,7 @@ contextmesh recall "退货后钱什么时候能到账" --audience 公众 --limit
 ssh -N -L 8787:127.0.0.1:8787 team-host
 ~~~
 
-也可以在服务前配置带 TLS 的反向代理，转发至回环地址并传递认证头；若使用 SDK 的本地主机校验，转发给后端的 Host 设为 127.0.0.1:8787。团队成员通过 HTTPS 端点连接。新成员默认是 editor，可发布和更新本项目的共享结论，只可撤回自己的记录。reader 可查询和追溯。对同名成员重新 grant 时省略角色会沿用原权限，指定角色会同时变更权限和轮换凭据。旧版成员在升级后仍为 editor。撤回会保留历史。
+也可以在服务前配置带 TLS 的反向代理，转发至回环地址并传递认证头；若使用 SDK 的本地主机校验，转发给后端的 Host 设为 127.0.0.1:8787。团队成员通过 HTTPS 端点连接。新成员默认是 editor，可发布和更新本项目的共享结论、提交执行计划，只可撤回自己的记录。reader 可查询和追溯。对同名成员重新 grant 时省略角色会沿用原权限，指定角色会同时变更权限和轮换凭据。旧版成员在升级后仍为 editor。撤回会保留历史。
 
 ## 审查自己的文件
 
@@ -123,6 +141,7 @@ contextmesh review acceptance.md --topic 登录验证 --json
 2. 在「专家·技能·连接器 → 连接器 → 自定义连接器」添加 Streamable HTTP MCP 服务。按 [配置示例](integrations/workbuddy/mcp.example.json) 填写端点和各自的 Authorization 头，在任务中启用该连接器。配置中的地址适合服务同机运行或已建立上述隧道的桌面端；云端执行需使用可达的 HTTPS 地址。[WorkBuddy 官方连接器说明](https://open.workbuddy.cn/docs/connector)
 3. A 在自己的会话中输入：“发布到 login 项目：登录验证，企业试点和公众注册均使用短信验证码，来源是初版评审。” 核对共享摘要后确认，再输入：“企业试点改邮箱，公众不变，来源是周三评审。”
 4. B 新建会话输入：“按项目决定，分别给企业试点和公众注册写登录验收用例，附当前决定 ID 和出处。” 交接时可以直接说：“检查这份验收清单，告诉我哪条引用过时，哪条缺依据，并列出最新决定的出处。” Skill 可先用 handoff_context 找到适用规则及前序版本，再对已有的 ID 批量核对，最后回到原文判断。自然触发依赖客户端；也可显式选中技能和连接器。
+5. 用测试身份独立读取各人群的现行版本，再写允许、拒绝和边界用例。若项目需要提交配置，让编辑者用 `prepare_execution` 和 `check_execution` 展示完整计划，经确认后提交。冲突时应停下来核对变化。[执行保护接入说明](docs/execution.md)
 
 本版验证了官方 MCP Python SDK 客户端的端到端读写，WorkBuddy 桌面客户端尚待真人联调。原来的[本地清单示例](dist/contextmesh-demo.zip)仍可在无连接器时作为文件模式试用；文件模式使用各自已有的文件权限。
 
@@ -140,6 +159,10 @@ contextmesh review acceptance.md --topic 登录验证 --json
 | review_checklist | 一次核对 1–100 条引用，按输入顺序返回每项结果、三类计数，以及按 ID 去重的现行决定和来源。 |
 | recent_context | 分页读取项目历史、发布人、替代关系、撤回标记及当前有效人群。 |
 | withdraw_context | 撤回自己的一条决定。旧版不会自动复活。 |
+| prepare_execution | 按目标、主题和全部人群生成计划，固定各组决定 ID 及目标修订号。 |
+| check_execution | 只读核对计划，返回本次依据和提交权限，不预留版本。 |
+| commit_execution | 编辑者提交计划。写事务内重新核对权限和版本，按成员及请求 ID 去重。 |
+| get_execution | 查最新或指定修订的回执与依据，确认哪些人群的规则后来又发生了变化。 |
 
 每枚 token 只绑定一位成员及一个项目，数据库只保存 token 摘要。人群标签是业务规则的适用范围；项目成员均能读取项目内的共享记录。首版采用发布即生效、精确人群标签和文本检索。跨项目搜索、后台订阅通知与自主任务分派属于后续设计。
 

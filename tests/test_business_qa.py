@@ -7,11 +7,12 @@ from unittest.mock import patch
 
 import httpx
 
-from experiments.business import parse, settings, trial
-from experiments.business_cases import CASES, GROUPS, Case, errors
+from experiments.business import parse, settings, trial, verify_behavior
+from experiments.business_cases import CASES, GROUPS, Case, errors, schedule
 from experiments.business_qa import assertions, derive, policy_format, policy_prompt
 from experiments.business_qa_probe import verify_probe
-from experiments.business_score import verify
+from experiments.business_report import build
+from experiments.business_score import score, verify
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "experiments/evidence/business"
 
@@ -44,6 +45,26 @@ class TestDerivedQA(unittest.TestCase):
         self.assertIsNone(derive("refund", {}))
         self.assertIsNone(derive("refund", parse('{"A":1,"A":2}')))
 
+    def test_paired_model_run_and_rejection_of_mixed_modes(self):
+        path = EVIDENCE / "qa-paired.jsonl"
+        result = score(path)
+        self.assertEqual(result, json.loads((EVIDENCE / "qa-paired.json").read_text(encoding="utf-8")))
+        self.assertTrue(result["qa_policy"])
+        self.assertEqual([arm["scored"] for arm in result["arms"].values()], [12, 12])
+        html = build([path])
+        self.assertIn("测试模型独立提取版本和参数", html)
+        self.assertIn("模型依据", html)
+        self.assertIn("策略预期", html)
+
+        rows = path.read_text(encoding="utf-8").splitlines()
+        row = json.loads(rows[-1])
+        del row["qa_policy"]
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "mixed.jsonl"
+            bad.write_text("\n".join([*rows[:-1], json.dumps(row)]), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "mixed QA modes"):
+                score(bad)
+
     def test_replay_saved_model_diagnostic(self):
         path = EVIDENCE / "qa-policy.jsonl"
         result = verify_probe(path)
@@ -56,6 +77,21 @@ class TestDerivedQA(unittest.TestCase):
             bad.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, "incorrect derived"):
                 verify_probe(bad)
+
+    def test_hold_developer_first_answers_fixed_for_offline_comparison(self):
+        # Pair answers by task and arm only. This does not execute a delivery or count retries.
+        source = (EVIDENCE / "qwen4.jsonl").read_text(encoding="utf-8").splitlines()
+        probe = (EVIDENCE / "qa-policy.jsonl").read_text(encoding="utf-8").splitlines()
+        evidence = {(r["case"], r["arm"]): parse(r["reply"]["raw"]) for r in map(json.loads, probe)}
+        matched = {"note": 0, "current": 0}
+        for (case, arm), row in zip(schedule(), map(json.loads, source), strict=True):
+            self.assertEqual((case.key, arm), (row["case"], row["arm"]))
+            dev = parse(row["roles"]["dev"]["calls"][0]["raw"])
+            qa = derive(case.domain, evidence[case.key, arm])
+            if not errors(case, "dev", dev) and not errors(case, "qa", qa):
+                self.assertEqual(verify_behavior(case, {"dev": dev, "qa": qa}), 6)
+                matched[arm] += 1
+        self.assertEqual(matched, {"note": 1, "current": 8})
 
 
 class TestPolicyHandoff(unittest.IsolatedAsyncioTestCase):
