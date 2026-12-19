@@ -71,7 +71,7 @@ def exercise(out, log, config, cases):
 
 
 def run_cases(out, log, name, source, broken=None):
-    cmd = [sys.executable, "-E", "-s", "-B", str(EXAMPLE / "acceptance.py"), str(source), str(out / "qa.json")]
+    cmd = [sys.executable, "-E", "-s", "-B", "-X", "utf8", str(EXAMPLE / "acceptance.py"), str(source), str(out / "qa.json")]
     result = subprocess.run(cmd, capture_output=True, encoding="utf-8", timeout=15)
     raw = result.stdout + result.stderr
     (out / (name + ".log")).write_text(raw, encoding="utf-8")

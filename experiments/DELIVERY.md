@@ -10,7 +10,7 @@
 python -m experiments.delivery --structured --model qwen3-4b-instruct-2507-q4_k_m --port 18967 --out login-constrained
 ```
 
-下文保留早期的 1.5B 运行记录。要复核旧 `run.json` 中的源码哈希，可以在本次项目的临时副本里执行 `git apply experiments/evidence/before-structured.patch` 还原旧版交付和模型脚本。该副本只用于比对旧代码，后续实验依赖新版脚本。
+下文保留早期的 1.5B 运行记录。要复核旧 `run.json` 中的源码哈希，可以在临时副本中先检出实验基线 `git checkout 8dc7f199e38495b9eb104e49b1defdd0a340d997`，再执行 `git apply experiments/evidence/before-structured.patch` 还原旧版交付和模型脚本。该副本只用于比对旧代码，后续实验依赖新版脚本。
 
 ## 从零复现
 

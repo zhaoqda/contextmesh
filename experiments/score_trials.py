@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from math import fsum
 from pathlib import Path
 from statistics import median
 
@@ -75,7 +76,7 @@ def summarize(rows):
         "calls": sum(len(ans) for r in rows for ans in r["roles"].values()),
         **{field: sum(r[field] for r in rows) if all(r[field] is not None for r in rows) else None
            for field in ("prompt_tokens", "completion_tokens")},
-        "total_seconds": round(sum(r["total_seconds"] for r in rows), 2),
+        "total_seconds": round(fsum(r["total_seconds"] for r in rows), 2),
         "median_seconds": round(median(r["total_seconds"] for r in rows), 2),
     }
 

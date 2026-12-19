@@ -1,0 +1,2 @@
+*.py text eol=lf
+experiments/evidence/** text eol=lf

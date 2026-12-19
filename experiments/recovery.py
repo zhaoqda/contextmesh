@@ -25,7 +25,7 @@ from .relay import PILOT, PUBLIC, QUERY, ROLES, scripted
 
 
 def emit(obj):
-    print(json.dumps(obj, ensure_ascii=False), flush=True)
+    print(json.dumps(obj, ensure_ascii=True), flush=True)
 
 
 def persist(path, state):
